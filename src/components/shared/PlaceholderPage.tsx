@@ -12,13 +12,13 @@ export default function PlaceholderPage({
   children,
 }: PlaceholderPageProps) {
   return (
-    <main className="mx-auto max-w-3xl px-6 py-16">
-      <p className="text-sm uppercase tracking-wide text-violet-400">
+    <div className="mx-auto max-w-3xl px-6 py-16">
+      <p className="font-mono text-xs uppercase tracking-widest text-primary">
         Pantalla provisional
       </p>
-      <h1 className="mt-2 text-3xl font-semibold text-zinc-100">{title}</h1>
-      <p className="mt-4 text-zinc-400">{description}</p>
+      <h1 className="mt-3 text-3xl font-semibold text-text-primary">{title}</h1>
+      <p className="mt-4 text-text-secondary">{description}</p>
       {children}
-    </main>
+    </div>
   )
 }

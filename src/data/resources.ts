@@ -74,3 +74,9 @@ export const demoResources: Resource[] = [
     isFavorite: false,
   },
 ]
+
+export function findResourcesByIds(ids: string[]): Resource[] {
+  return ids
+    .map((id) => demoResources.find((resource) => resource.id === id))
+    .filter((resource): resource is Resource => resource !== undefined)
+}

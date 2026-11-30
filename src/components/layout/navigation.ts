@@ -1,17 +1,6 @@
 import type { LucideIcon } from 'lucide-react'
-import {
-  Atom,
-  Folder,
-  GraduationCap,
-  Home,
-  Library,
-  Palette,
-  Shapes,
-  Sparkles,
-  Star,
-  Wind,
-  Wrench,
-} from 'lucide-react'
+import { Folder, Home, Library, Star } from 'lucide-react'
+import { categories } from '../../data/categories.ts'
 
 export type NavigationItem = {
   label: string
@@ -31,15 +20,9 @@ const workspaceItems: NavigationItem[] = [
   { label: 'Favoritos', to: '/favorites', icon: Star },
 ]
 
-export const libraryItems: NavigationItem[] = [
-  { label: 'Cursos', to: '/categories/cursos', icon: GraduationCap },
-  { label: 'React Components', to: '/categories/react-components', icon: Atom },
-  { label: 'Tailwind UI', to: '/categories/tailwind-ui', icon: Wind },
-  { label: 'Colores', to: '/categories/colores', icon: Palette },
-  { label: 'Icons & SVG', to: '/categories/icons-svg', icon: Shapes },
-  { label: 'Herramientas', to: '/categories/herramientas', icon: Wrench },
-  { label: 'Inspiración', to: '/categories/inspiracion', icon: Sparkles },
-]
+const libraryItems: NavigationItem[] = categories.map(
+  ({ label, to, icon }) => ({ label, to, icon }),
+)
 
 const collectionItems: NavigationItem[] = [
   { label: 'Mis colecciones', to: '/collections', icon: Folder },

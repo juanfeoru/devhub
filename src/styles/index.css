@@ -30,6 +30,32 @@ body {
   background-color: var(--color-background);
 }
 
+/* Scrollbar integrada en la temática dark (Firefox y WebKit). */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--color-border);
+  background-clip: content-box;
+  border: 2px solid transparent;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-text-secondary);
+}
+
 /* Respeta la preferencia de movimiento reducido (WCAG 2.3.3). */
 @media (prefers-reduced-motion: reduce) {
   *,

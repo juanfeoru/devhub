@@ -60,3 +60,8 @@ export const categories: Category[] = [
     resourceCount: 8,
   },
 ]
+
+export const totalResourceCount = categories.reduce(
+  (total, category) => total + category.resourceCount,
+  0,
+)

@@ -1,19 +1,11 @@
 import { Star } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import type { Resource } from '../../data/resources.ts'
+import { formatSavedDate } from '../../utils/formatSavedDate.ts'
 import ResourcePreview from './ResourcePreview.tsx'
 
 type ResourceCardProps = {
   resource: Resource
-}
-
-function formatSavedDate(isoDate: string) {
-  return new Intl.DateTimeFormat('es-ES', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-    timeZone: 'UTC',
-  }).format(new Date(isoDate))
 }
 
 export default function ResourceCard({ resource }: ResourceCardProps) {
@@ -26,6 +18,7 @@ export default function ResourceCard({ resource }: ResourceCardProps) {
         <ResourcePreview
           categoryTo={resource.categoryTo}
           name={resource.name}
+          className="rounded-t-lg border-b border-border p-4"
         />
 
         <div className="flex flex-1 flex-col gap-3 p-4">

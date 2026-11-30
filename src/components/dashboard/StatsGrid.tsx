@@ -1,6 +1,6 @@
 import type { LucideIcon } from 'lucide-react'
 import { LayoutGrid, Library, Star } from 'lucide-react'
-import { categories } from '../../data/categories.ts'
+import { categories, totalResourceCount } from '../../data/categories.ts'
 
 type Stat = {
   id: string
@@ -10,7 +10,12 @@ type Stat = {
 }
 
 const stats: Stat[] = [
-  { id: 'recursos', label: 'Total de recursos', value: 128, icon: Library },
+  {
+    id: 'recursos',
+    label: 'Total de recursos',
+    value: totalResourceCount,
+    icon: Library,
+  },
   { id: 'favoritos', label: 'Favoritos', value: 24, icon: Star },
   {
     id: 'categorias',

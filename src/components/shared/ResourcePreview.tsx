@@ -3,6 +3,7 @@ import { Bell, Camera, Heart, Zap } from 'lucide-react'
 type ResourcePreviewProps = {
   categoryTo: string
   name: string
+  className?: string
 }
 
 function getCategoryPreview(categoryTo: string, name: string) {
@@ -110,11 +111,12 @@ function getCategoryPreview(categoryTo: string, name: string) {
 export default function ResourcePreview({
   categoryTo,
   name,
+  className = '',
 }: ResourcePreviewProps) {
   return (
     <div
       aria-hidden="true"
-      className="flex aspect-16/10 shrink-0 items-center justify-center overflow-hidden rounded-t-lg border-b border-border bg-background p-4"
+      className={`flex aspect-16/10 shrink-0 items-center justify-center overflow-hidden bg-background ${className}`}
     >
       {getCategoryPreview(categoryTo, name)}
     </div>

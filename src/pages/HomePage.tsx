@@ -1,7 +1,8 @@
-import { Plus, Search } from 'lucide-react'
+import { Plus } from 'lucide-react'
 import CategoryGrid from '../components/dashboard/CategoryGrid.tsx'
 import RecentResources from '../components/dashboard/RecentResources.tsx'
 import StatsGrid from '../components/dashboard/StatsGrid.tsx'
+import SearchField from '../components/shared/SearchField.tsx'
 
 export default function HomePage() {
   return (
@@ -25,24 +26,11 @@ export default function HomePage() {
         </button>
       </header>
 
-      <div className="mt-8">
-        <label htmlFor="buscador-inicio" className="sr-only">
-          Buscar recursos
-        </label>
-        <div className="relative">
-          <Search
-            size={16}
-            aria-hidden="true"
-            className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-text-secondary"
-          />
-          <input
-            id="buscador-inicio"
-            type="search"
-            placeholder="Busca recursos, herramientas, componentes..."
-            className="w-full rounded-lg border border-border bg-surface py-3 pl-10 pr-4 text-sm text-text-primary transition-colors duration-150 placeholder:text-text-secondary hover:border-primary/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-          />
-        </div>
-      </div>
+      <SearchField
+        label="Buscar recursos"
+        placeholder="Busca recursos, herramientas, componentes..."
+        className="mt-8"
+      />
 
       <StatsGrid />
       <CategoryGrid />

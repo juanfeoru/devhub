@@ -33,7 +33,7 @@ export default function FilterChips({
               type="button"
               aria-pressed={isActive}
               className={[
-                'rounded-full border px-3 py-1.5 text-sm transition-colors duration-150 cursor-pointer',
+                'rounded-full border px-3 py-1.5 text-sm transition-colors duration-150',
                 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
                 isActive
                   ? 'border-primary/50 bg-primary/10 font-medium text-primary'

@@ -56,6 +56,12 @@ body {
   background-color: var(--color-text-secondary);
 }
 
+/* Tailwind no añade cursor pointer a los botones por defecto. */
+button:not(:disabled),
+select:not(:disabled) {
+  cursor: pointer;
+}
+
 /* Respeta la preferencia de movimiento reducido (WCAG 2.3.3). */
 @media (prefers-reduced-motion: reduce) {
   *,

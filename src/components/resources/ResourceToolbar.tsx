@@ -61,7 +61,7 @@ function ViewToggle({
         type="button"
         aria-pressed={view === 'grid'}
         onClick={() => onViewChange('grid')}
-        className={`rounded p-2 transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+        className={`rounded p-2 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
           view === 'grid'
             ? 'bg-surface-hover text-primary'
             : 'text-text-secondary hover:text-text-primary'
@@ -74,7 +74,7 @@ function ViewToggle({
         type="button"
         aria-pressed={view === 'list'}
         onClick={() => onViewChange('list')}
-        className={`rounded p-2 transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+        className={`rounded p-2 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
           view === 'list'
             ? 'bg-surface-hover text-primary'
             : 'text-text-secondary hover:text-text-primary'

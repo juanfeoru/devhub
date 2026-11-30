@@ -1,4 +1,27 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/jetbrains-mono';
 
-/* Design tokens de DevHub (colores, tipografía, espaciado) se
-   incorporarán aquí con @theme en la fase de diseño (DESIGN_BRIEF.md). */
+/* Tokens de DevHub — valores extraídos de DESIGN_BRIEF.md §3 y §4. */
+@theme {
+  /* Colores semánticos */
+  --color-background: #0d0f14;
+  --color-sidebar: #141720;
+  --color-surface: #191e29;
+  --color-surface-hover: #222938;
+  --color-primary: #8b7cff;
+  --color-text-primary: #e7eaf2;
+  --color-text-secondary: #9299aa;
+  --color-border: #303747;
+  --color-success: #35c99a;
+  --color-warning: #f0b45d;
+  --color-error: #f07882;
+
+  /* Tipografía */
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: dark;
+}

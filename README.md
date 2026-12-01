@@ -78,45 +78,63 @@ Vite levantará un servidor local (normalmente en `http://localhost:5173`) con r
 
 ```text
 devhub/
-├── public/                 # Recursos estáticos servidos por Vite (favicon)
+├── public/                    # Recursos estáticos servidos por Vite (favicon)
 ├── src/
 │   ├── components/
-│   │   └── shared/         # Componentes reutilizados entre pantallas
-│   ├── pages/              # Una archivo por pantalla/ruta
-│   ├── routes/             # Definición de las rutas de la aplicación
-│   ├── styles/             # Hoja de estilos principal (Tailwind y tokens)
-│   ├── App.tsx             # Componente raíz: configura el enrutador
-│   └── main.tsx            # Punto de entrada de la aplicación
-├── eslint.config.js        # Configuración de ESLint
-├── .prettierrc             # Configuración de Prettier
-├── .prettierignore         # Archivos excluidos de Prettier
-├── index.html              # Documento HTML principal
-├── vite.config.ts          # Configuración de Vite y Tailwind
-└── tsconfig*.json          # Configuración de TypeScript
+│   │   ├── category/          # Piezas de la pantalla de categoría
+│   │   ├── dashboard/         # Bloques del inicio (estadísticas, categorías, recientes)
+│   │   ├── favorites/         # Estado vacío de favoritos
+│   │   ├── layout/            # Estructura general: sidebar y menú móvil
+│   │   ├── resources/         # Toolbar, filtros y modal de añadir recurso
+│   │   └── shared/            # Componentes reutilizados entre pantallas
+│   ├── data/                  # Datos estáticos de demostración
+│   ├── pages/                 # Un archivo por pantalla/ruta
+│   ├── routes/                # Definición de las rutas de la aplicación
+│   ├── styles/                # Hoja de estilos principal (Tailwind y tokens)
+│   ├── utils/                 # Funciones auxiliares pequeñas
+│   ├── App.tsx                # Componente raíz: configura el enrutador
+│   └── main.tsx               # Punto de entrada de la aplicación
+├── eslint.config.js           # Configuración de ESLint
+├── .prettierrc                # Configuración de Prettier
+├── .prettierignore            # Archivos excluidos de Prettier
+├── index.html                 # Documento HTML principal
+├── vite.config.ts             # Configuración de Vite y Tailwind
+├── DESIGN_BRIEF.md            # Especificación del diseño visual
+└── tsconfig*.json             # Configuración de TypeScript
 ```
 
 ### Responsabilidades principales
 
 - **`src/routes/`**: declara qué URL corresponde a cada pantalla. Modifica solo este archivo para añadir o cambiar rutas.
 - **`src/pages/`**: el contenido de cada pantalla. Un archivo por ruta, para que sea fácil localizar cada pantalla.
-- **`src/components/shared/`**: componentes usados por más de una pantalla. Si un componente solo vive en una página, colócalo junto a esa página.
-- **`src/styles/`**: punto de entrada de los estilos. Aquí se importa Tailwind y, más adelante, se definirán los tokens de diseño.
+- **`src/components/`**: organizado por área. `shared/` reúne componentes usados por más de una pantalla; el resto de carpetas contienen componentes de una sola funcionalidad.
+- **`src/data/`**: los datos estáticos de demostración (recursos, categorías y colecciones). Cambiarlos no requiere tocar los componentes.
+- **`src/styles/`**: punto de entrada de los estilos. Aquí se importa Tailwind y se definen los tokens de diseño (colores, tipografía y superficies).
+- **`src/utils/`**: funciones auxiliares pequeñas y genéricas, como el formateo de fechas.
 
 ## Rutas actuales
 
-| Ruta             | Pantalla           |
-| ---------------- | ------------------ |
-| `/`              | Inicio             |
-| `/resources`     | Todos los recursos |
-| `/favorites`     | Favoritos          |
-| `/collections`   | Colecciones        |
-| `/resources/:id` | Detalle de recurso |
+| Ruta                | Pantalla           |
+| ------------------- | ------------------ |
+| `/`                 | Inicio             |
+| `/resources`        | Todos los recursos |
+| `/favorites`        | Favoritos          |
+| `/collections`      | Colecciones        |
+| `/categories/:slug` | Categoría          |
+| `/resources/:id`    | Detalle de recurso |
 
 ## Estado actual del desarrollo
 
-**Fase: infraestructura técnica.**
+**Fase: diseño de la primera versión.**
 
-El proyecto está configurado y es ejecutable, pero las pantallas son **provisionales**: muestran un título y una descripción que identifican a qué pantalla corresponde. Aún no existe el diseño visual de DevHub.
+Todas las pantallas del `DESIGN_BRIEF.md` ya tienen diseño real:
+
+- Inicio con estadísticas, categorías, recursos recientes y buscador visual.
+- Todos los recursos con vista grid/list, buscador, filtros y ordenación visuales.
+- Detalle de recurso, favoritos, colecciones y categoría con sus estados vacíos.
+- Layout con sidebar en escritorio y menú lateral accesible en móvil.
+- Datos estáticos de demostración e previews ilustrativos.
+- Modal visual para añadir recurso (sin guardado).
 
 Comprobaciones vigentes:
 
@@ -144,14 +162,20 @@ Fuera del alcance:
 - CRUD de recursos.
 - Gestión funcional de colecciones.
 
-## Funcionalidades pendientes
+## Pendientes
 
-Estas representaciones aún **no están implementadas** (son solo estructura visual o directamente no existen):
+### Último tramo de diseño
 
-- Dashboard con estadísticas y categorías.
-- Sidebar de navegación definitiva.
-- Tarjetas de recursos y previews ilustrativos.
-- Buscador, filtros y ordenación.
-- Favoritos y colecciones funcionales.
-- Modal para añadir recursos.
-- Datos estáticos de demostración.
+- Estados de loading, error y "sin resultados" (§16 del `DESIGN_BRIEF.md`).
+
+### Funcionalidades por implementar
+
+Hoy son únicamente **representación visual**: existen los controles y las pantallas, pero no la lógica detrás.
+
+- Búsqueda, filtros y ordenación reales.
+- Guardado de recursos desde el modal (el botón está deshabilitado a propósito).
+- Favoritos funcionales.
+- CRUD de recursos.
+- Gestión funcional de colecciones.
+
+> Los datos mostrados actualmente son estáticos (`src/data/`) y no se modifican en tiempo de ejecución.

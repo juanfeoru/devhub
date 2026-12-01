@@ -227,7 +227,7 @@ Orden recomendado por dependencias reales:
     **Cómo comprobarlo:** El archivo compila con `pnpm typecheck`.  
     **Criterios de finalización:** Existe un Provider y un hook tipados que exponen `state` y `dispatch`.
 
-- [ ] **F1-T2 — Conectar el Provider en la raíz de la aplicación.**  
+- [x] **F1-T2 — Conectar el Provider en la raíz de la aplicación.**  
       **Objetivo:** Que toda la app tenga acceso al estado global.  
       **Por qué:** El Provider debe envolver la aplicación para que cualquier página lo use.  
       **Conceptos:** Composición de componentes, punto de entrada.  
@@ -241,7 +241,7 @@ Orden recomendado por dependencias reales:
     **Cómo comprobarlo:** `pnpm dev` arranca sin errores y la interfaz se ve igual.  
     **Criterios de finalización:** El Provider envuelve la app y no rompe el renderizado.
 
-- [ ] **F1-T3 — Leer el estado global en una pantalla de prueba.**  
+- [x] **F1-T3 — Leer el estado global en una pantalla de prueba.**  
       **Objetivo:** Verificar que el Context funciona de verdad.  
       **Por qué:** Antes de construir funcionalidades, debes comprobar que los componentes pueden leer el estado.  
       **Conceptos:** Consumo de contexto, depuración básica.  
@@ -255,7 +255,7 @@ Orden recomendado por dependencias reales:
     **Cómo comprobarlo:** La consola muestra 6 recursos.  
     **Criterios de finalización:** La lectura desde Context funciona end-to-end.
 
-- [ ] **F1-T4 — Commit de la fase.** _(Recomendada)_  
+- [x] **F1-T4 — Commit de la fase.** _(Recomendada)_  
       **Objetivo:** Guardar el avance con un commit descriptivo.  
       **Por qué:** Commits pequeños facilitan revisar y volver atrás.  
       **Conceptos:** Conventional Commits.  
@@ -272,7 +272,7 @@ Orden recomendado por dependencias reales:
 
 #### Tareas
 
-- [ ] **F2-T1 — Crear funciones de carga y guardado en `localStorage`.**  
+- [x] **F2-T1 — Crear funciones de carga y guardado en `localStorage`.**  
       **Objetivo:** Centralizar la lectura/escritura de datos en un único lugar.  
       **Por qué:** Evita repetir `JSON.parse`/`JSON.stringify` por la app y facilita las pruebas.  
       **Conceptos:**

@@ -1,6 +1,6 @@
 import type { Resource } from '../data/resources'
 
-type ResourcesState = { resources: Resource[] }
+export type ResourcesState = { resources: Resource[] }
 
 export type ResourcesAction =
   | { type: 'resource/add'; payload: Resource }

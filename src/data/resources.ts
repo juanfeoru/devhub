@@ -95,6 +95,10 @@ export function findResourceById(id: string): Resource | undefined {
   return demoResources.find((resource) => resource.id === id)
 }
 
+export function findResourcesByCategory(categoryTo: string): Resource[] {
+  return demoResources.filter((resource) => resource.categoryTo === categoryTo)
+}
+
 export function findResourcesByIds(ids: string[]): Resource[] {
   return ids
     .map((id) => demoResources.find((resource) => resource.id === id))

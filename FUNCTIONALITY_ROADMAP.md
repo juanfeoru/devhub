@@ -303,7 +303,7 @@ Orden recomendado por dependencias reales:
     **Cómo comprobarlo:** Añadir manualmente datos en `localStorage` desde DevTools y recargar; deben aparecer.  
     **Criterios de finalización:** La inicialización usa `localStorage` con fallback.
 
-- [ ] **F2-T3 — Guardar automáticamente cuando cambian los recursos.**  
+- [x] **F2-T3 — Guardar automáticamente cuando cambian los recursos.**  
       **Objetivo:** Persistir cada cambio sin que el usuario pulse "guardar".  
       **Por qué:** Evita pérdida de datos y simplifica la UX.  
       **Conceptos:** `useEffect`, dependencias, efectos secundarios.  

@@ -1,8 +1,8 @@
-import { useReducer, type ReactNode } from 'react'
+import { useEffect, useReducer, type ReactNode } from 'react'
 import { resourcesReducer } from './resourcesReducer'
 import { demoResources } from '../data/resources'
 import { ResourcesContext } from './ResourcesContext'
-import { loadResources } from '../utils/resourceStorage'
+import { loadResources, saveResources } from '../utils/resourceStorage'
 
 export function ResourcesProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(
@@ -10,6 +10,10 @@ export function ResourcesProvider({ children }: { children: ReactNode }) {
     undefined,
     initializeResources,
   )
+
+  useEffect(() => {
+    saveResources(state.resources)
+  }, [state.resources])
 
   return (
     <ResourcesContext.Provider value={{ state, dispatch }}>

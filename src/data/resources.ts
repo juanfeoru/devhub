@@ -51,7 +51,8 @@ export const demoResources: Resource[] = [
     url: 'https://tailwindcss.com/plus/ui-blocks',
     savedAt: '2026-03-08',
     isFavorite: false,
-    notes: 'Usar la sección de precios como referencia para el próximo proyecto.',
+    notes:
+      'Usar la sección de precios como referencia para el próximo proyecto.',
   },
   {
     id: 'paleta-sunset',
@@ -75,7 +76,8 @@ export const demoResources: Resource[] = [
     url: 'https://lucide.dev',
     savedAt: '2026-03-02',
     isFavorite: true,
-    notes: 'Buscar los iconos por nombre antes de instalar nada: ya está en el proyecto.',
+    notes:
+      'Buscar los iconos por nombre antes de instalar nada: ya está en el proyecto.',
   },
   {
     id: 'vite',

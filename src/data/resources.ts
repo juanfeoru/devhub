@@ -5,8 +5,10 @@ export type Resource = {
   categoryLabel: string
   categoryTo: string
   tags: string[]
+  url: string
   savedAt: string
   isFavorite: boolean
+  notes: string
 }
 
 export const demoResources: Resource[] = [
@@ -18,8 +20,11 @@ export const demoResources: Resource[] = [
     categoryLabel: 'Cursos',
     categoryTo: '/categories/cursos',
     tags: ['React', 'Curso'],
+    url: 'https://react.dev/learn',
     savedAt: '2026-03-12',
     isFavorite: true,
+    notes:
+      'Retomar el bloque de hooks personalizados. La sección de comparación de efectos queda para el fin de semana.',
   },
   {
     id: 'shadcn-ui',
@@ -29,8 +34,11 @@ export const demoResources: Resource[] = [
     categoryLabel: 'React Components',
     categoryTo: '/categories/react-components',
     tags: ['Componentes', 'UI'],
+    url: 'https://ui.shadcn.com',
     savedAt: '2026-03-10',
     isFavorite: true,
+    notes:
+      'Interesante el patrón de copiar el componente al proyecto en lugar de instalar un paquete. Probarlo con el modal.',
   },
   {
     id: 'bloques-landing-tailwind',
@@ -40,8 +48,10 @@ export const demoResources: Resource[] = [
     categoryLabel: 'Tailwind UI',
     categoryTo: '/categories/tailwind-ui',
     tags: ['Tailwind', 'Layout'],
+    url: 'https://tailwindcss.com/plus/ui-blocks',
     savedAt: '2026-03-08',
     isFavorite: false,
+    notes: 'Usar la sección de precios como referencia para el próximo proyecto.',
   },
   {
     id: 'paleta-sunset',
@@ -50,8 +60,10 @@ export const demoResources: Resource[] = [
     categoryLabel: 'Colores',
     categoryTo: '/categories/colores',
     tags: ['Colores', 'Paleta'],
+    url: 'https://coolors.co/palette/f44336-ff9800-ffc107-4caf50-2196f3-3f51b5',
     savedAt: '2026-03-05',
     isFavorite: false,
+    notes: 'Los tonos cálidos contrastan bien con el fondo de la app.',
   },
   {
     id: 'lucide-icons',
@@ -60,8 +72,10 @@ export const demoResources: Resource[] = [
     categoryLabel: 'Icons & SVG',
     categoryTo: '/categories/icons-svg',
     tags: ['Iconos', 'SVG'],
+    url: 'https://lucide.dev',
     savedAt: '2026-03-02',
     isFavorite: true,
+    notes: 'Buscar los iconos por nombre antes de instalar nada: ya está en el proyecto.',
   },
   {
     id: 'vite',
@@ -70,10 +84,16 @@ export const demoResources: Resource[] = [
     categoryLabel: 'Herramientas',
     categoryTo: '/categories/herramientas',
     tags: ['Herramientas', 'Build'],
+    url: 'https://vite.dev',
     savedAt: '2026-02-27',
     isFavorite: false,
+    notes: '',
   },
 ]
+
+export function findResourceById(id: string): Resource | undefined {
+  return demoResources.find((resource) => resource.id === id)
+}
 
 export function findResourcesByIds(ids: string[]): Resource[] {
   return ids

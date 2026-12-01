@@ -289,7 +289,7 @@ Orden recomendado por dependencias reales:
     **Cómo comprobarlo:** `pnpm typecheck` pasa.  
     **Criterios de finalización:** Funciones tipadas y compilando.
 
-- [ ] **F2-T2 — Inicializar el reducer desde `localStorage` con fallback.**  
+- [x] **F2-T2 — Inicializar el reducer desde `localStorage` con fallback.**  
       **Objetivo:** Que al arrancar la app se carguen los datos guardados o, si no hay, los datos de demostración.  
       **Por qué:** Así la app "recuerda" lo que el usuario guardó.  
       **Conceptos:** Inicializador perezoso de `useReducer`.  

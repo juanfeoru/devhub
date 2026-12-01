@@ -315,7 +315,7 @@ Orden recomendado por dependencias reales:
     **Cómo comprobarlo:** Modificar el estado (por ahora solo por código) y recargar; los cambios persisten.  
     **Criterios de finalización:** Cada cambio en `resources` se escribe en `localStorage`.
 
-- [ ] **F2-T4 — Manejar errores de lectura/escritura.**  
+- [x] **F2-T4 — Manejar errores de lectura/escritura.**  
       **Objetivo:** Que un `localStorage` corrupto no rompa la aplicación.  
       **Por qué:** Los datos del navegador pueden estar dañados o ser de una versión antigua.  
       **Conceptos:** `try/catch`, degradación elegante (fallback).  
@@ -328,7 +328,7 @@ Orden recomendado por dependencias reales:
     **Cómo comprobarlo:** Guardar JSON inválido en `localStorage` y recargar; la app debe arrancar con datos de demostración.  
     **Criterios de finalización:** No hay crashes por datos corruptos.
 
-- [ ] **F2-T5 — Prueba manual de persistencia.**  
+- [x] **F2-T5 — Prueba manual de persistencia.**  
       **Objetivo:** Verificar el flujo completo de guardado/recarga.  
       **Por qué:** La persistencia es crítica; debe probarse a mano.  
       **Conceptos:** Pruebas manuales, DevTools.  
@@ -341,7 +341,7 @@ Orden recomendado por dependencias reales:
      **Cómo comprobarlo:** Los datos siguen ahí tras recargar.  
      **Criterios de finalización:** Flujo verificado manualmente.
 
-- [ ] **F2-T6 — Commit de la fase.** _(Recomendada)_  
+- [x] **F2-T6 — Commit de la fase.** _(Recomendada)_  
       **Objetivo:** Guardar el avance.  
       **Qué debo hacer:** Proponer `feat: añadir persistencia de recursos en localStorage`.  
       **Criterios de finalización:** Commit solo con autorización explícita.

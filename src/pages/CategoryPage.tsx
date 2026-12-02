@@ -4,6 +4,7 @@ import CategoryEmptyState from '../components/category/CategoryEmptyState.tsx'
 import ResourceCard from '../components/shared/ResourceCard.tsx'
 import { categories } from '../data/categories.ts'
 import { findResourcesByCategory } from '../data/resources.ts'
+import { useResources } from '../context/ResourcesContext.tsx'
 
 function CategoryNotFound() {
   return (
@@ -26,6 +27,7 @@ function CategoryNotFound() {
 }
 
 export default function CategoryPage() {
+  const { state } = useResources()
   const { slug } = useParams()
   const category = slug
     ? categories.find((item) => item.to === `/categories/${slug}`)
@@ -35,7 +37,7 @@ export default function CategoryPage() {
     return <CategoryNotFound />
   }
 
-  const resources = findResourcesByCategory(category.to)
+  const resources = findResourcesByCategory(state.resources, category.to)
   const Icon = category.icon
 
   return (
@@ -60,7 +62,7 @@ export default function CategoryPage() {
       ) : (
         <>
           <p className="mt-6 font-mono text-xs text-text-secondary">
-            Mostrando {resources.length} de {category.resourceCount} recursos
+            Mostrando {resources.length} recursos
           </p>
           <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
             {resources.map((resource) => (

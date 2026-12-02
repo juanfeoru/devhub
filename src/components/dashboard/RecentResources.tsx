@@ -1,9 +1,12 @@
 import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { demoResources } from '../../data/resources.ts'
 import ResourceCard from '../shared/ResourceCard.tsx'
+import { useResources } from '../../context/ResourcesContext.tsx'
 
 export default function RecentResources() {
+  const { state } = useResources()
+  const resources = state.resources
+
   return (
     <section aria-labelledby="titulo-recientes" className="mt-10">
       <div className="flex items-center justify-between gap-4">
@@ -23,7 +26,7 @@ export default function RecentResources() {
       </div>
 
       <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-        {demoResources.map((resource) => (
+        {resources.slice(0, 6).map((resource) => (
           <ResourceCard key={resource.id} resource={resource} />
         ))}
       </div>

@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import ResourcePreview from '../components/shared/ResourcePreview.tsx'
 import { findResourceById } from '../data/resources.ts'
 import { formatSavedDate } from '../utils/formatSavedDate.ts'
+import { useResources } from '../context/ResourcesContext.tsx'
 
 function ResourceNotFound() {
   return (
@@ -24,7 +25,13 @@ function ResourceNotFound() {
   )
 }
 
-function MetaRow({ label, children }: { label: string; children: React.ReactNode }) {
+function MetaRow({
+  label,
+  children,
+}: {
+  label: string
+  children: React.ReactNode
+}) {
   return (
     <div>
       <dt className="font-mono text-[11px] uppercase tracking-wider text-text-secondary">
@@ -36,8 +43,9 @@ function MetaRow({ label, children }: { label: string; children: React.ReactNode
 }
 
 export default function ResourceDetailPage() {
+  const { state } = useResources()
   const { id } = useParams()
-  const resource = id ? findResourceById(id) : undefined
+  const resource = id ? findResourceById(state.resources, id) : undefined
 
   if (!resource) {
     return <ResourceNotFound />

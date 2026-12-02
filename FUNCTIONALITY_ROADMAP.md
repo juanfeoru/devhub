@@ -354,7 +354,7 @@ Orden recomendado por dependencias reales:
 
 #### Tareas
 
-- [ ] **F3-T1 — Adaptar los helpers de `data/resources.ts` para recibir una lista.**  
+- [x] **F3-T1 — Adaptar los helpers de `data/resources.ts` para recibir una lista.**  
       **Objetivo:** Hacer las funciones de búsqueda reutilizables y puras.  
       **Por qué:** Hoy usan `demoResources` directamente; deben aceptar cualquier lista.  
       **Conceptos:** Funciones puras, parámetros, inmutabilidad.  
@@ -369,7 +369,7 @@ Orden recomendado por dependencias reales:
     **Cómo comprobarlo:** `pnpm typecheck` pasa.  
     **Criterios de finalización:** Los helpers son puros y tipados.
 
-- [ ] **F3-T2 — Conectar `HomePage` al estado global.**  
+- [x] **F3-T2 — Conectar `HomePage` al estado global.**  
       **Objetivo:** Que las estadísticas y los recursos recientes reflejen los datos reales.  
       **Por qué:** Hoy `StatsGrid` usa `totalResourceCount` estático y favoritos fijos (24).  
       **Conceptos:** Props, derivación de datos.  
@@ -382,7 +382,7 @@ Orden recomendado por dependencias reales:
     **Cómo comprobarlo:** Añadir/eliminar un recurso y ver que las estadísticas cambian.  
     **Criterios de finalización:** Home refleja el estado global.
 
-- [ ] **F3-T3 — Conectar `ResourcesPage` al estado global.**  
+- [x] **F3-T3 — Conectar `ResourcesPage` al estado global.**  
       **Objetivo:** Que la lista de recursos use el estado real.  
       **Por qué:** Hoy usa `demoResources` directamente.  
       **Conceptos:** Lectura de contexto, renderizado de listas.  
@@ -394,7 +394,7 @@ Orden recomendado por dependencias reales:
     **Cómo comprobarlo:** Los recursos mostrados son los del estado global.  
     **Criterios de finalización:** La página ya no depende de `demoResources`.
 
-- [ ] **F3-T4 — Conectar `FavoritesPage` al estado global.**  
+- [x] **F3-T4 — Conectar `FavoritesPage` al estado global.**  
       **Objetivo:** Que la página de favoritos muestre los recursos marcados como favoritos.  
       **Por qué:** Hoy filtra `demoResources` estático.  
       **Conceptos:** Filtrado derivado del estado.  
@@ -407,7 +407,7 @@ Orden recomendado por dependencias reales:
     **Cómo comprobarlo:** Marcar un favorito y verlo aparecer.  
     **Criterios de finalización:** Favoritos dinámicos.
 
-- [ ] **F3-T5 — Conectar `CategoryPage` al estado global.**  
+- [x] **F3-T5 — Conectar `CategoryPage` al estado global.**  
       **Objetivo:** Que cada categoría muestre sus recursos reales.  
       **Por qué:** Hoy usa `findResourcesByCategory` sobre datos estáticos.  
       **Conceptos:** Filtrado por propiedad.  
@@ -420,7 +420,7 @@ Orden recomendado por dependencias reales:
     **Cómo comprobarlo:** Los recursos de una categoría coinciden con el estado.  
     **Criterios de finalización:** Categorías dinámicas.
 
-- [ ] **F3-T6 — Conectar `ResourceDetailPage` al estado global.**  
+- [x] **F3-T6 — Conectar `ResourceDetailPage` al estado global.**  
       **Objetivo:** Que el detalle muestre el recurso actual del estado.  
       **Por qué:** Hoy busca en `demoResources`; no reflejaría ediciones.  
       **Conceptos:** Búsqueda por id en estado.  
@@ -433,7 +433,7 @@ Orden recomendado por dependencias reales:
     **Cómo comprobarlo:** Editar un recurso y ver el detalle actualizado.  
     **Criterios de finalización:** Detalle dinámico.
 
-- [ ] **F3-T7 — Conectar `CollectionsPage` al estado global.**  
+- [x] **F3-T7 — Conectar `CollectionsPage` al estado global.**  
       **Objetivo:** Que las colecciones muestren recursos reales.  
       **Por qué:** Hoy usa `findResourcesByIds` sobre datos estáticos.  
       **Conceptos:** Mapeo de ids a recursos.  
@@ -445,7 +445,7 @@ Orden recomendado por dependencias reales:
     **Cómo comprobarlo:** Las previews se generan con recursos del estado.  
     **Criterios de finalización:** Colecciones dinámicas (lectura).
 
-- [ ] **F3-T8 — Commit de la fase.** _(Recomendada)_  
+- [x] **F3-T8 — Commit de la fase.** _(Recomendada)_  
       **Objetivo:** Guardar el avance.  
       **Qué debo hacer:** Proponer `feat: conectar pantallas de lectura al estado global`.  
       **Criterios de finalización:** Commit solo con autorización explícita.

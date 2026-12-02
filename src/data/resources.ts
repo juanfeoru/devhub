@@ -93,16 +93,25 @@ export const demoResources: Resource[] = [
   },
 ]
 
-export function findResourceById(id: string): Resource | undefined {
-  return demoResources.find((resource) => resource.id === id)
+export function findResourceById(
+  resources: Resource[],
+  id: string,
+): Resource | undefined {
+  return resources.find((resource) => resource.id === id)
 }
 
-export function findResourcesByCategory(categoryTo: string): Resource[] {
-  return demoResources.filter((resource) => resource.categoryTo === categoryTo)
+export function findResourcesByCategory(
+  resources: Resource[],
+  categoryTo: string,
+): Resource[] {
+  return resources.filter((resource) => resource.categoryTo === categoryTo)
 }
 
-export function findResourcesByIds(ids: string[]): Resource[] {
+export function findResourcesByIds(
+  resources: Resource[],
+  ids: string[],
+): Resource[] {
   return ids
-    .map((id) => demoResources.find((resource) => resource.id === id))
+    .map((id) => resources.find((resource) => resource.id === id))
     .filter((resource): resource is Resource => resource !== undefined)
 }

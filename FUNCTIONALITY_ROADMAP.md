@@ -458,7 +458,7 @@ Orden recomendado por dependencias reales:
 
 #### Tareas
 
-- [ ] **F4-T1 — Convertir `SearchField` en componente controlado.**  
+- [x] **F4-T1 — Convertir `SearchField` en componente controlado.**  
       **Objetivo:** Que el campo de búsqueda pueda recibir y emitir su valor.  
       **Por qué:** Hoy no acepta `value` ni `onChange`; no se puede controlar.  
       **Conceptos:** Componentes controlados vs no controlados.  
@@ -471,7 +471,7 @@ Orden recomendado por dependencias reales:
     **Cómo comprobarlo:** Escribir en el campo actualiza el estado del padre.  
     **Criterios de finalización:** `SearchField` es controlado.
 
-- [ ] **F4-T2 — Implementar búsqueda por texto.**  
+- [x] **F4-T2 — Implementar búsqueda por texto.**  
       **Objetivo:** Filtrar recursos por nombre, descripción, etiquetas, URL y notas.  
       **Por qué:** Es la funcionalidad más usada de una biblioteca.  
       **Conceptos:** `useMemo`, normalización de texto (minúsculas, trim).  
@@ -485,7 +485,7 @@ Orden recomendado por dependencias reales:
     **Cómo comprobarlo:** Escribir "react" muestra solo recursos relacionados.  
     **Criterios de finalización:** Búsqueda funcional y case-insensitive.
 
-- [ ] **F4-T3 — Convertir `FilterChips` en componente controlado.**  
+- [x] **F4-T3 — Convertir `FilterChips` en componente controlado.**  
       **Objetivo:** Que los chips de filtro puedan seleccionarse y notificar.  
       **Por qué:** Hoy `selectedId` es fijo y no hay `onClick`.  
       **Conceptos:** Eventos, props de control.  
@@ -498,7 +498,7 @@ Orden recomendado por dependencias reales:
     **Cómo comprobarlo:** Click en un chip lo marca como activo.  
     **Criterios de finalización:** `FilterChips` controlado.
 
-- [ ] **F4-T4 — Filtrar por categoría.**  
+- [x] **F4-T4 — Filtrar por categoría.**  
       **Objetivo:** Mostrar solo los recursos de la categoría seleccionada.  
       **Por qué:** Permite explorar la biblioteca por tema.  
       **Conceptos:** Estado derivado, filtros combinados.  
@@ -512,7 +512,7 @@ Orden recomendado por dependencias reales:
     **Cómo comprobarlo:** Seleccionar "Cursos" muestra solo cursos.  
     **Criterios de finalización:** Filtro por categoría funcional.
 
-- [ ] **F4-T5 — Filtrar por etiqueta.**  
+- [x] **F4-T5 — Filtrar por etiqueta.**  
       **Objetivo:** Mostrar solo los recursos que contienen la etiqueta seleccionada.  
       **Por qué:** Las etiquetas añaden otra dimensión de organización.  
       **Conceptos:** Filtrado por arrays.  
@@ -525,7 +525,7 @@ Orden recomendado por dependencias reales:
     **Cómo comprobarlo:** Seleccionar una etiqueta filtra correctamente.  
     **Criterios de finalización:** Filtro por etiqueta funcional.
 
-- [ ] **F4-T6 — Ordenar recursos.**  
+- [x] **F4-T6 — Ordenar recursos.**  
       **Objetivo:** Que el selector de ordenación cambie el orden real.  
       **Por qué:** El usuario necesita ver los más recientes, antiguos o por nombre.  
       **Conceptos:** Comparadores, inmutabilidad al ordenar (copiar array antes).  
@@ -540,7 +540,7 @@ Orden recomendado por dependencias reales:
     **Cómo comprobarlo:** Cambiar el orden cambia la lista.  
     **Criterios de finalización:** Ordenación funcional.
 
-- [ ] **F4-T7 — Mostrar contador real de resultados.**  
+- [x] **F4-T7 — Mostrar contador real de resultados.**  
       **Objetivo:** Que el texto "Mostrando X de Y" sea correcto.  
       **Por qué:** Da feedback al usuario sobre el filtrado.  
       **Conceptos:** Datos derivados.  
@@ -552,7 +552,7 @@ Orden recomendado por dependencias reales:
     **Cómo comprobarlo:** El contador cambia al filtrar.  
     **Criterios de finalización:** Contador preciso.
 
-- [ ] **F4-T8 — Estado "sin resultados".**  
+- [x] **F4-T8 — Estado "sin resultados".**  
       **Objetivo:** Mostrar un mensaje claro cuando no hay recursos que coincidan.  
       **Por qué:** Evita una pantalla vacía confusa.  
       **Conceptos:** Renderizado condicional.  
@@ -566,7 +566,7 @@ Orden recomendado por dependencias reales:
     **Cómo comprobarlo:** Buscar "zzzz" muestra el estado vacío.  
     **Criterios de finalización:** Estado sin resultados visible y accesible.
 
-- [ ] **F4-T9 — Commit de la fase.** _(Recomendada)_  
+- [x] **F4-T9 — Commit de la fase.** _(Recomendada)_  
       **Qué debo hacer:** Proponer `feat: implementar búsqueda, filtros y ordenación de recursos`.  
       **Criterios de finalización:** Commit solo con autorización explícita.
 

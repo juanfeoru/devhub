@@ -8,13 +8,15 @@ type Chip = {
 type FilterChipsProps = {
   label: string
   chips: Chip[]
-  selectedId?: string
+  selectedId: string | null
+  onSelect: (id: string) => void
 }
 
 export default function FilterChips({
   label,
   chips,
   selectedId,
+  onSelect,
 }: FilterChipsProps) {
   const labelId = useId()
 
@@ -32,6 +34,7 @@ export default function FilterChips({
               key={chip.id}
               type="button"
               aria-pressed={isActive}
+              onClick={() => onSelect?.(chip.id)}
               className={[
                 'rounded-full border px-3 py-1.5 text-sm transition-colors duration-150',
                 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',

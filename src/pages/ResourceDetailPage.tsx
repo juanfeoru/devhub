@@ -43,7 +43,7 @@ function MetaRow({
 }
 
 export default function ResourceDetailPage() {
-  const { state } = useResources()
+  const { state, dispatch } = useResources()
   const { id } = useParams()
   const resource = id ? findResourceById(state.resources, id) : undefined
 
@@ -151,7 +151,17 @@ export default function ResourceDetailPage() {
               </MetaRow>
 
               <MetaRow label="Estado">
-                <span className="inline-flex items-center gap-1.5">
+                <button
+                  type="button"
+                  aria-pressed={resource.isFavorite}
+                  onClick={() =>
+                    dispatch({
+                      type: 'resource/toggleFavorite',
+                      payload: { id: resource.id },
+                    })
+                  }
+                  className="inline-flex items-center gap-1.5 rounded-md border border-border px-2.5 py-1.5 text-sm text-text-primary transition-colors duration-150 hover:border-primary/40 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                >
                   <Star
                     size={14}
                     aria-hidden="true"
@@ -162,7 +172,7 @@ export default function ResourceDetailPage() {
                     }
                   />
                   {resource.isFavorite ? 'Favorito' : 'Sin marcar'}
-                </span>
+                </button>
               </MetaRow>
             </dl>
           </div>

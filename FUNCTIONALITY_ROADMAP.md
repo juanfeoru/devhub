@@ -578,7 +578,7 @@ Orden recomendado por dependencias reales:
 
 #### Tareas
 
-- [ ] **F5-T1 — Añadir botón de favorito a `ResourceCard` sin HTML inválido.**  
+- [x] **F5-T1 — Añadir botón de favorito a `ResourceCard` sin HTML inválido.**  
       **Objetivo:** Permitir marcar favorito desde la tarjeta.  
       **Por qué:** Hoy la tarjeta entera es un `<Link>`; meter un `<button>` dentro sería HTML inválido.  
       **Conceptos:** Estructura semántica, eventos, `stopPropagation`.  
@@ -591,7 +591,7 @@ Orden recomendado por dependencias reales:
     **Cómo comprobarlo:** Click en la estrella no navega al detalle.  
     **Criterios de finalización:** Botón funcional y HTML válido.
 
-- [ ] **F5-T2 — Añadir botón de favorito a `ResourceListItem`.**  
+- [x] **F5-T2 — Añadir botón de favorito a `ResourceListItem`.**  
       **Objetivo:** Igual que en la tarjeta, pero en vista lista.  
       **Por qué:** Consistencia entre vistas.  
       **Conceptos:** Mismo patrón que F5-T1.  
@@ -601,7 +601,7 @@ Orden recomendado por dependencias reales:
     **Cómo comprobarlo:** Funciona en vista lista.  
     **Criterios de finalización:** Toggle funcional en lista.
 
-- [ ] **F5-T3 — Añadir toggle de favorito en `ResourceDetailPage`.**  
+- [x] **F5-T3 — Añadir toggle de favorito en `ResourceDetailPage`.**  
       **Objetivo:** Marcar/desmarcar favorito desde el detalle.  
       **Por qué:** El detalle ya muestra el estado; debe permitir cambiarlo.  
       **Conceptos:** Acciones por id.  
@@ -614,7 +614,7 @@ Orden recomendado por dependencias reales:
     **Cómo comprobarlo:** El estado cambia y se persiste.  
     **Criterios de finalización:** Toggle funcional en detalle.
 
-- [ ] **F5-T4 — Actualizar indicador visual de favorito en toda la app.**  
+- [x] **F5-T4 — Actualizar indicador visual de favorito en toda la app.**  
       **Objetivo:** Que la estrella refleje el estado real.  
       **Por qué:** La UI debe ser consecuente con el estado.  
       **Conceptos:** Renderizado condicional.  
@@ -623,7 +623,7 @@ Orden recomendado por dependencias reales:
       **Cómo comprobarlo:** Marcar favorito actualiza la estrella en todas las vistas.  
       **Criterios de finalización:** Indicador coherente.
 
-- [ ] **F5-T5 — Commit de la fase.** _(Recomendada)_  
+- [x] **F5-T5 — Commit de la fase.** _(Recomendada)_  
       **Qué debo hacer:** Proponer `feat: implementar favoritos funcionales`.  
       **Criterios de finalización:** Commit solo con autorización explícita.
 

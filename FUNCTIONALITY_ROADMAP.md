@@ -635,7 +635,7 @@ Orden recomendado por dependencias reales:
 
 #### Tareas
 
-- [ ] **F6-T1 — Crear el tipo de valores del formulario.**  
+- [x] **F6-T1 — Crear el tipo de valores del formulario.**  
       **Objetivo:** Tipar los datos que captura el formulario.  
       **Por qué:** Evita `any` y centraliza la forma del formulario.  
       **Conceptos:** Tipos TypeScript, separación de tipos de dominio y de formulario.  
@@ -647,7 +647,7 @@ Orden recomendado por dependencias reales:
     **Cómo comprobarlo:** `pnpm typecheck` pasa.  
     **Criterios de finalización:** Tipo definido y exportado.
 
-- [ ] **F6-T2 — Crear función de validación.**  
+- [x] **F6-T2 — Crear función de validación.**  
       **Objetivo:** Validar los campos antes de guardar.  
       **Por qué:** Evita datos inválidos en el estado.  
       **Conceptos:** Validación, mensajes de error, funciones puras.  
@@ -660,7 +660,7 @@ Orden recomendado por dependencias reales:
     **Cómo comprobarlo:** Probar casos válidos e inválidos.  
     **Criterios de finalización:** Función pura tipada.
 
-- [ ] **F6-T3 — Extender `ModalField` para mostrar errores.**  
+- [x] **F6-T3 — Extender `ModalField` para mostrar errores.**  
       **Objetivo:** Que los campos muestren errores accesibles.  
       **Por qué:** El usuario debe saber qué corregir.  
       **Conceptos:** `aria-invalid`, `aria-describedby`, asociación de mensajes.  
@@ -673,7 +673,7 @@ Orden recomendado por dependencias reales:
     **Cómo comprobarlo:** Un campo con error muestra el mensaje.  
     **Criterios de finalización:** Errores visibles y accesibles.
 
-- [ ] **F6-T4 — Commit de la fase.** _(Recomendada)_  
+- [x] **F6-T4 — Commit de la fase.** _(Recomendada)_  
       **Qué debo hacer:** Proponer `feat: añadir base de validación de formularios`.  
       **Criterios de finalización:** Commit solo con autorización explícita.
 

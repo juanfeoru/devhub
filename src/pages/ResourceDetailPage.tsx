@@ -1,9 +1,11 @@
-import { ArrowLeft, ExternalLink, Star } from 'lucide-react'
+import { useState } from 'react'
+import { ArrowLeft, ExternalLink, Pencil, Star } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
 import ResourcePreview from '../components/shared/ResourcePreview.tsx'
 import { findResourceById } from '../data/resources.ts'
 import { formatSavedDate } from '../utils/formatSavedDate.ts'
 import { useResources } from '../context/ResourcesContext.tsx'
+import ResourceFormModal from '../components/resources/ResourceFormModal.tsx'
 
 function ResourceNotFound() {
   return (
@@ -43,6 +45,7 @@ function MetaRow({
 }
 
 export default function ResourceDetailPage() {
+  const [isEditOpen, setIsEditOpen] = useState(false)
   const { state, dispatch } = useResources()
   const { id } = useParams()
   const resource = id ? findResourceById(state.resources, id) : undefined
@@ -129,6 +132,15 @@ export default function ResourceDetailPage() {
               </span>
             </a>
 
+            <button
+              type="button"
+              onClick={() => setIsEditOpen(true)}
+              className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-md border border-border px-4 py-2.5 text-sm font-medium text-text-primary transition-colors duration-150 hover:border-primary/40 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              <Pencil size={16} aria-hidden="true" />
+              Editar recurso
+            </button>
+
             <dl className="mt-5 flex flex-col gap-4">
               <MetaRow label="URL">
                 <a
@@ -178,6 +190,14 @@ export default function ResourceDetailPage() {
           </div>
         </aside>
       </div>
+
+      {isEditOpen && (
+        <ResourceFormModal
+          mode="edit"
+          resource={resource}
+          onClose={() => setIsEditOpen(false)}
+        />
+      )}
     </div>
   )
 }

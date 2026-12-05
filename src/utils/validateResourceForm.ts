@@ -1,6 +1,6 @@
 import type { ResourceFormValues } from '../types/resourceForm'
 
-type ResourceFormErrors = {
+export type ResourceFormErrors = {
   name?: string
   url?: string
   category?: string

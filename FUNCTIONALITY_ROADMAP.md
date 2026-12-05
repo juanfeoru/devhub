@@ -775,7 +775,7 @@ Orden recomendado por dependencias reales:
 
 #### Tareas
 
-- [ ] **F8-T1 — Añadir acción "Editar" en la página de detalle.**  
+- [x] **F8-T1 — Añadir acción "Editar" en la página de detalle.**  
       **Objetivo:** Dar acceso a la edición desde el detalle.  
       **Por qué:** El detalle es el lugar natural para editar.  
       **Conceptos:** Estado local para abrir modal.  
@@ -787,7 +787,7 @@ Orden recomendado por dependencias reales:
     **Cómo comprobarlo:** El botón abre un modal.  
     **Criterios de finalización:** Acción visible y accesible.
 
-- [ ] **F8-T2 — Crear `EditResourceModal`.**  
+- [x] **F8-T2 — Crear `EditResourceModal`.**  
       **Objetivo:** Formulario de edición reutilizando la base de validación.  
       **Por qué:** La edición requiere los mismos campos que la creación.  
       **Conceptos:** Reutilización, props iniciales.  
@@ -802,7 +802,7 @@ Orden recomendado por dependencias reales:
     **Cómo comprobarlo:** El modal muestra los datos actuales.  
     **Criterios de finalización:** Modal de edición funcional (visual + carga).
 
-- [ ] **F8-T3 — Despachar `resource/update` al guardar.**  
+- [x] **F8-T3 — Despachar `resource/update` al guardar.**  
       **Objetivo:** Aplicar los cambios al estado global.  
       **Por qué:** Aquí se conecta la edición con el reducer.  
       **Conceptos:** Acción `resource/update`, payload parcial.  
@@ -815,7 +815,7 @@ Orden recomendado por dependencias reales:
     **Cómo comprobarlo:** Los cambios aparecen en detalle y lista.  
     **Criterios de finalización:** Edición funcional end-to-end.
 
-- [ ] **F8-T4 — (Opcional) Refactorizar para reutilizar un solo modal.** _(Recomendada, no prioritaria)_  
+- [x] **F8-T4 — (Opcional) Refactorizar para reutilizar un solo modal.** _(Recomendada, no prioritaria)_  
       **Objetivo:** Reducir duplicación entre añadir y editar.  
       **Por qué:** Ahora hay dos modales muy parecidos.  
       **Conceptos:** Componentes genéricos, props de modo.  
@@ -823,12 +823,12 @@ Orden recomendado por dependencias reales:
       **Archivos implicados:** `AddResourceModal.tsx`, `EditResourceModal.tsx`.  
       **Criterios de finalización:** Decisión documentada; refactor solo si aporta claridad.
 
-- [ ] **F8-T5 — Prueba manual de edición.**  
+- [x] **F8-T5 — Prueba manual de edición.**  
       **Objetivo:** Verificar el flujo.  
       **Qué debo hacer:** Editar un recurso, guardar y comprobar en lista, detalle y tras recargar.  
       **Criterios de finalización:** Flujo verificado.
 
-- [ ] **F8-T6 — Commit de la fase.** _(Recomendada)_  
+- [x] **F8-T6 — Commit de la fase.** _(Recomendada)_  
       **Qué debo hacer:** Proponer `feat: implementar edición de recursos`.  
       **Criterios de finalización:** Commit solo con autorización explícita.
 

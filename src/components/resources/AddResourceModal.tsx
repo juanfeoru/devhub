@@ -1,7 +1,11 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ChevronDown, X } from 'lucide-react'
 import { categories } from '../../data/categories.ts'
 import ModalField from './ModalField.tsx'
+import type { ResourceFormValues } from '../../types/resourceForm.ts'
+import { validateResourceForm } from '../../utils/validateResourceForm.ts'
+import { useResources } from '../../context/ResourcesContext.tsx'
+import { createResourceFromForm } from '../../utils/createResource.ts'
 
 type AddResourceModalProps = {
   isOpen: boolean
@@ -31,6 +35,58 @@ export default function AddResourceModal({
 }: AddResourceModalProps) {
   const dialogRef = useRef<HTMLDivElement>(null)
   const closeButtonRef = useRef<HTMLButtonElement>(null)
+
+  const initialValues: ResourceFormValues = {
+    name: '',
+    url: '',
+    description: '',
+    category: '',
+    tags: [],
+    preview: 'auto',
+    image: undefined,
+    notes: '',
+  }
+
+  const initialErrors = {}
+
+  const [values, setValues] = useState<ResourceFormValues>(initialValues)
+  const [errors, setErrors] =
+    useState<Partial<Record<'name' | 'url' | 'category', string>>>(
+      initialErrors,
+    )
+
+  const { dispatch } = useResources()
+
+  function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
+    e.preventDefault()
+
+    const validationErrors = validateResourceForm(values)
+
+    setErrors(validationErrors)
+
+    if (Object.keys(validationErrors).length > 0) {
+      return
+    }
+
+    const newResource = createResourceFromForm(values)
+
+    dispatch({
+      type: 'resource/add',
+      payload: newResource,
+    })
+
+    handleClose()
+  }
+
+  function resetForm() {
+    setValues(initialValues)
+    setErrors({})
+  }
+
+  function handleClose() {
+    resetForm()
+    onClose()
+  }
 
   useEffect(() => {
     if (!isOpen) return
@@ -85,7 +141,7 @@ export default function AddResourceModal({
       <div
         aria-hidden="true"
         className="fixed inset-0 bg-black/60"
-        onClick={onClose}
+        onClick={handleClose}
       />
       <div className="relative flex min-h-full items-center justify-center p-4 sm:p-6">
         <div
@@ -111,7 +167,7 @@ export default function AddResourceModal({
             <button
               ref={closeButtonRef}
               type="button"
-              onClick={onClose}
+              onClick={handleClose}
               className="shrink-0 rounded-md p-1.5 text-text-secondary transition-colors duration-150 hover:bg-surface-hover hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               <X size={18} aria-hidden="true" />
@@ -119,26 +175,51 @@ export default function AddResourceModal({
             </button>
           </div>
 
-          <form
-            onSubmit={(event) => event.preventDefault()}
-            className="px-6 py-5"
-          >
+          <form onSubmit={(event) => handleSubmit(event)} className="px-6 py-5">
             <div className="flex flex-col gap-4">
-              <ModalField id="recurso-nombre" label="Nombre">
+              <ModalField
+                id="recurso-nombre"
+                label="Nombre"
+                error={errors.name}
+              >
                 <input
                   id="recurso-nombre"
                   type="text"
-                  required
+                  value={values.name}
+                  onChange={(e) => {
+                    setValues((prev) => ({
+                      ...prev,
+                      name: e.target.value,
+                    }))
+
+                    setErrors((prev) => {
+                      const newErrors = { ...prev }
+                      delete newErrors.name
+                      return newErrors
+                    })
+                  }}
                   placeholder="Curso práctico de React"
                   className={controlClassName}
                 />
               </ModalField>
 
-              <ModalField id="recurso-url" label="URL">
+              <ModalField id="recurso-url" label="URL" error={errors.url}>
                 <input
                   id="recurso-url"
-                  type="url"
-                  required
+                  type="text"
+                  value={values.url}
+                  onChange={(e) => {
+                    setValues((prev) => ({
+                      ...prev,
+                      url: e.target.value,
+                    }))
+
+                    setErrors((prev) => {
+                      const newErrors = { ...prev }
+                      delete newErrors.url
+                      return newErrors
+                    })
+                  }}
                   placeholder="https://react.dev/learn"
                   className={controlClassName}
                 />
@@ -148,17 +229,39 @@ export default function AddResourceModal({
                 <textarea
                   id="recurso-descripcion"
                   rows={3}
+                  value={values.description}
+                  onChange={(e) => {
+                    setValues((prev) => ({
+                      ...prev,
+                      description: e.target.value,
+                    }))
+                  }}
                   placeholder="Breve resumen del recurso y qué aprenderás con él."
                   className={`${controlClassName} resize-y`}
                 />
               </ModalField>
 
-              <ModalField id="recurso-categoria" label="Categoría">
+              <ModalField
+                id="recurso-categoria"
+                label="Categoría"
+                error={errors.category}
+              >
                 <div className="relative">
                   <select
                     id="recurso-categoria"
-                    required
-                    defaultValue=""
+                    value={values.category}
+                    onChange={(e) => {
+                      setValues((prev) => ({
+                        ...prev,
+                        category: e.target.value,
+                      }))
+
+                      setErrors((prev) => {
+                        const newErrors = { ...prev }
+                        delete newErrors.category
+                        return newErrors
+                      })
+                    }}
                     className={`${controlClassName} cursor-pointer appearance-none pr-9`}
                   >
                     <option value="" disabled>
@@ -187,6 +290,18 @@ export default function AddResourceModal({
                 <input
                   id="recurso-etiquetas"
                   type="text"
+                  value={values.tags?.join(', ') ?? ''}
+                  onChange={(e) => {
+                    const tags = e.target.value
+                      .split(',')
+                      .map((tag) => tag.trim())
+                      .filter((tag) => tag !== '')
+
+                    setValues((prev) => ({
+                      ...prev,
+                      tags,
+                    }))
+                  }}
                   aria-describedby="recurso-etiquetas-hint"
                   placeholder="React, Curso, Hooks"
                   className={controlClassName}
@@ -202,8 +317,14 @@ export default function AddResourceModal({
                 <div className="relative">
                   <select
                     id="recurso-preview"
+                    value={values.preview}
+                    onChange={(e) => {
+                      setValues((prev) => ({
+                        ...prev,
+                        preview: e.target.value,
+                      }))
+                    }}
                     aria-describedby="recurso-preview-hint"
-                    defaultValue="auto"
                     className={`${controlClassName} cursor-pointer appearance-none pr-9`}
                   >
                     {previewOptions.map((option) => (
@@ -229,6 +350,14 @@ export default function AddResourceModal({
                 <input
                   id="recurso-imagen"
                   type="file"
+                  onChange={(e) => {
+                    const image = e.target.files?.[0]
+
+                    setValues((prev) => ({
+                      ...prev,
+                      image,
+                    }))
+                  }}
                   accept="image/*"
                   aria-describedby="recurso-imagen-hint"
                   className={`${controlClassName} cursor-pointer file:mr-3 file:cursor-pointer file:rounded file:border file:border-border file:bg-surface-hover file:px-2.5 file:py-1 file:text-xs file:font-medium file:text-text-primary`}
@@ -238,6 +367,13 @@ export default function AddResourceModal({
               <ModalField id="recurso-notas" label="Notas personales" optional>
                 <textarea
                   id="recurso-notas"
+                  value={values.notes}
+                  onChange={(e) => {
+                    setValues((prev) => ({
+                      ...prev,
+                      notes: e.target.value,
+                    }))
+                  }}
                   rows={3}
                   placeholder="Ideas, pendientes, en qué parte quedaste..."
                   className={`${controlClassName} resize-y`}
@@ -248,14 +384,13 @@ export default function AddResourceModal({
             <div className="mt-6 flex flex-col-reverse gap-3 border-t border-border pt-5 sm:flex-row sm:justify-end">
               <button
                 type="button"
-                onClick={onClose}
+                onClick={handleClose}
                 className="rounded-md border border-border px-4 py-2.5 text-sm font-medium text-text-primary transition-colors duration-150 hover:border-primary/40 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 Cancelar
               </button>
               <button
                 type="submit"
-                disabled
                 className="rounded-md bg-primary px-4 py-2.5 text-sm font-medium text-background transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:bg-surface-hover disabled:text-text-secondary"
               >
                 Guardar recurso

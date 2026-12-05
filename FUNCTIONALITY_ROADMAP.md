@@ -685,7 +685,7 @@ Orden recomendado por dependencias reales:
 
 #### Tareas
 
-- [ ] **F7-T1 — Convertir `AddResourceModal` en formulario controlado.**  
+- [x] **F7-T1 — Convertir `AddResourceModal` en formulario controlado.**  
       **Objetivo:** Capturar los valores de todos los campos.  
       **Por qué:** Hoy los inputs no están controlados y el envío está deshabilitado.  
       **Conceptos:** `useState` para formulario, inputs controlados.  
@@ -698,7 +698,7 @@ Orden recomendado por dependencias reales:
     **Cómo comprobarlo:** Escribir en los campos actualiza el estado.  
     **Criterios de finalización:** Formulario controlado.
 
-- [ ] **F7-T2 — Validar al enviar y mostrar errores.**  
+- [x] **F7-T2 — Validar al enviar y mostrar errores.**  
       **Objetivo:** Que el formulario no se envíe si hay errores.  
       **Por qué:** Protege la calidad de los datos.  
       **Conceptos:** Validación on submit, estado de errores.  
@@ -711,7 +711,7 @@ Orden recomendado por dependencias reales:
     **Cómo comprobarlo:** Enviar vacío muestra errores.  
     **Criterios de finalización:** Validación funcional.
 
-- [ ] **F7-T3 — Generar el recurso final a partir del formulario.**  
+- [x] **F7-T3 — Generar el recurso final a partir del formulario.**  
       **Objetivo:** Transformar los valores del formulario en un `Resource`.  
       **Por qué:** El formulario no tiene todos los campos del modelo (id, savedAt, etc.).  
       **Conceptos:** Mapeo de datos, generación de id y fecha.  
@@ -727,7 +727,7 @@ Orden recomendado por dependencias reales:
     **Cómo comprobarlo:** La función devuelve un `Resource` válido.  
     **Criterios de finalización:** Mapeo tipado y probado.
 
-- [ ] **F7-T4 — Despachar `resource/add` y cerrar el modal.**  
+- [x] **F7-T4 — Despachar `resource/add` y cerrar el modal.**
       **Objetivo:** Guardar el recurso en el estado global.  
       **Por qué:** Aquí se conecta el formulario con el reducer.  
       **Conceptos:** Dispatch de acciones, cierre de modal.  
@@ -740,7 +740,7 @@ Orden recomendado por dependencias reales:
     **Cómo comprobarlo:** El nuevo recurso aparece en "Todos los recursos".  
     **Criterios de finalización:** Creación funcional end-to-end.
 
-- [ ] **F7-T5 — Limpiar el formulario al cerrar.**  
+- [x] **F7-T5 — Limpiar el formulario al cerrar.**  
       **Objetivo:** Que el modal no conserve datos de un uso anterior.  
       **Por qué:** Evita confusión y datos mezclados.  
       **Conceptos:** Reset de estado.  
@@ -752,7 +752,7 @@ Orden recomendado por dependencias reales:
     **Cómo comprobarlo:** Abrir, escribir, cerrar y reabrir: campos vacíos.  
     **Criterios de finalización:** Reset funcional.
 
-- [ ] **F7-T6 — Prueba manual de añadir recurso.**  
+- [x] **F7-T6 — Prueba manual de añadir recurso.**  
       **Objetivo:** Verificar el flujo completo.  
       **Por qué:** Debe funcionar en la práctica.  
       **Qué debo hacer:**
@@ -763,7 +763,7 @@ Orden recomendado por dependencias reales:
      **Cómo comprobarlo:** El recurso persiste.  
      **Criterios de finalización:** Flujo verificado.
 
-- [ ] **F7-T7 — Commit de la fase.** _(Recomendada)_  
+- [x] **F7-T7 — Commit de la fase.** _(Recomendada)_  
       **Qué debo hacer:** Proponer `feat: implementar creación de recursos`.  
       **Criterios de finalización:** Commit solo con autorización explícita.
 

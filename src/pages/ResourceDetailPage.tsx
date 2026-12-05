@@ -1,7 +1,14 @@
 import { useState } from 'react'
-import { ArrowLeft, ExternalLink, Pencil, Star } from 'lucide-react'
-import { Link, useParams } from 'react-router-dom'
+import {
+  ArrowLeft,
+  ExternalLink,
+  Pencil,
+  Star,
+  Trash2,
+} from 'lucide-react'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import ResourcePreview from '../components/shared/ResourcePreview.tsx'
+import ConfirmDialog from '../components/shared/ConfirmDialog.tsx'
 import { findResourceById } from '../data/resources.ts'
 import { formatSavedDate } from '../utils/formatSavedDate.ts'
 import { useResources } from '../context/ResourcesContext.tsx'
@@ -46,9 +53,23 @@ function MetaRow({
 
 export default function ResourceDetailPage() {
   const [isEditOpen, setIsEditOpen] = useState(false)
+  const [isDeleteOpen, setIsDeleteOpen] = useState(false)
   const { state, dispatch } = useResources()
+  const navigate = useNavigate()
   const { id } = useParams()
   const resource = id ? findResourceById(state.resources, id) : undefined
+
+  function handleDelete() {
+    if (!resource) return
+
+    dispatch({
+      type: 'resource/delete',
+      payload: { id: resource.id },
+    })
+
+    setIsDeleteOpen(false)
+    navigate('/resources')
+  }
 
   if (!resource) {
     return <ResourceNotFound />
@@ -141,6 +162,15 @@ export default function ResourceDetailPage() {
               Editar recurso
             </button>
 
+            <button
+              type="button"
+              onClick={() => setIsDeleteOpen(true)}
+              className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-md border border-border px-4 py-2.5 text-sm font-medium text-error transition-colors duration-150 hover:border-error/40 hover:bg-error/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-error"
+            >
+              <Trash2 size={16} aria-hidden="true" />
+              Eliminar recurso
+            </button>
+
             <dl className="mt-5 flex flex-col gap-4">
               <MetaRow label="URL">
                 <a
@@ -198,6 +228,15 @@ export default function ResourceDetailPage() {
           onClose={() => setIsEditOpen(false)}
         />
       )}
+
+      <ConfirmDialog
+        isOpen={isDeleteOpen}
+        title="Eliminar recurso"
+        description={`¿Seguro que quieres eliminar "${resource.name}"? Esta acción no se puede deshacer.`}
+        confirmLabel="Eliminar"
+        onConfirm={handleDelete}
+        onCancel={() => setIsDeleteOpen(false)}
+      />
     </div>
   )
 }

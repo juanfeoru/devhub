@@ -840,7 +840,7 @@ Orden recomendado por dependencias reales:
 
 #### Tareas
 
-- [ ] **F9-T1 — Crear un `ConfirmDialog` accesible.**  
+- [x] **F9-T1 — Crear un `ConfirmDialog` accesible.**  
       **Objetivo:** Diálogo de confirmación reutilizable.  
       **Por qué:** Eliminar es destructivo; debe confirmarse.  
       **Conceptos:** Modal accesible, foco, `aria-modal`.  
@@ -853,7 +853,7 @@ Orden recomendado por dependencias reales:
     **Cómo comprobarlo:** El diálogo abre, atrapa foco y se cierra con Escape.  
     **Criterios de finalización:** Componente accesible y reutilizable.
 
-- [ ] **F9-T2 — Añadir acción "Eliminar" en el detalle.**  
+- [x] **F9-T2 — Añadir acción "Eliminar" en el detalle.**  
       **Objetivo:** Dar acceso a la eliminación.  
       **Por qué:** El detalle es el lugar natural.  
       **Conceptos:** Estado local para abrir confirmación.  
@@ -865,7 +865,7 @@ Orden recomendado por dependencias reales:
     **Cómo comprobarlo:** El botón abre el diálogo.  
     **Criterios de finalización:** Acción visible y accesible.
 
-- [ ] **F9-T3 — Despachar `resource/delete` y navegar.**  
+- [x] **F9-T3 — Despachar `resource/delete` y navegar.**  
       **Objetivo:** Eliminar el recurso y salir del detalle.  
       **Por qué:** Tras eliminar, el detalle ya no tiene sentido.  
       **Conceptos:** Dispatch, navegación programática con `useNavigate`.  
@@ -877,7 +877,7 @@ Orden recomendado por dependencias reales:
     **Cómo comprobarlo:** El recurso desaparece de la lista.  
     **Criterios de finalización:** Eliminación funcional end-to-end.
 
-- [ ] **F9-T4 — Limpiar referencias en colecciones (preparación).**  
+- [x] **F9-T4 — Limpiar referencias en colecciones (preparación).**  
       **Objetivo:** Evitar ids huérfanos si un recurso eliminado estaba en una colección.  
       **Por qué:** Las colecciones referencian ids de recursos.  
       **Conceptos:** Consistencia de datos.  
@@ -885,12 +885,12 @@ Orden recomendado por dependencias reales:
       **Archivos implicados:** Depende de la implementación de colecciones.  
       **Criterios de finalización:** No quedan ids huérfanos.
 
-- [ ] **F9-T5 — Prueba manual de eliminación.**  
+- [x] **F9-T5 — Prueba manual de eliminación.**  
       **Objetivo:** Verificar el flujo.  
       **Qué debo hacer:** Eliminar un recurso, comprobar que desaparece y persiste tras recargar.  
       **Criterios de finalización:** Flujo verificado.
 
-- [ ] **F9-T6 — Commit de la fase.** _(Recomendada)_  
+- [x] **F9-T6 — Commit de la fase.** _(Recomendada)_  
       **Qué debo hacer:** Proponer `feat: implementar eliminación de recursos`.  
       **Criterios de finalización:** Commit solo con autorización explícita.
 

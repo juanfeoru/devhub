@@ -166,7 +166,9 @@ Fuera del alcance:
 
 ### Último tramo de diseño
 
-- Estados de loading, error y "sin resultados" (§16 del `DESIGN_BRIEF.md`).
+- Estado "sin resultados" en la vista de recursos (`NoResultsState`).
+- Estado de error de `localStorage` (`StorageErrorBanner`) y error boundary (`ErrorBoundary`).
+- El estado de carga **no se implementa**: los datos se leen de forma síncrona desde `localStorage` y no hay nada que esperar. Decisión documentada en §16 del `DESIGN_BRIEF.md`.
 
 ### Funcionalidades por implementar
 

@@ -1059,7 +1059,7 @@ Orden recomendado por dependencias reales:
       **Qué debo hacer:** Crear un `ErrorBoundary` simple o usar el de React Router.  
       **Criterios de finalización:** Error mostrado con opción de recargar.
 
-- [ ] **F11-T7 — Evaluar estado de carga.** _(Recomendada, no prioritaria)_  
+- [x] **F11-T7 — Evaluar estado de carga.** _(Recomendada, no prioritaria)_  
       **Objetivo:** Decidir si se necesita un estado de carga.  
       **Por qué:** Con `localStorage` síncrono no hay carga real; no conviene fingir.  
       **Conceptos:** Honestidad en UX.  

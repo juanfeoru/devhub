@@ -369,6 +369,37 @@ Diseñar estados coherentes para:
 
 Los estados deben ser visualmente reconocibles y accesibles.
 
+### Decisión: no se implementa estado de carga
+
+`Loading` queda documentado como estado **no implementado** en la primera versión.
+
+**Motivo:** los datos se leen de `localStorage`, que es **síncrono**. `loadResources()`
+y `loadCollections()` devuelven su resultado en la misma ejecución, sin ninguna fase
+de espera observable. No existe un momento en el que la interfaz tenga datos pendientes
+de mostrar.
+
+Mostrar un spinner o un skeleton en estas condiciones significaría **retrasar
+deliberadamente la interfaz** para simular un problema que no existe. Esto perjudica
+la experiencia en lugar de mejorarla:
+
+- Añade esperas innecesarias a cada navegación.
+- Entrena al usuario a ignorar los indicadores de carga.
+- Dificulta distinguir una carga real de una simulada cuando por fin la haya.
+
+**Qué sí se cubre:** los fallos reales de carga sí tienen estado propio. Si `localStorage`
+no puede leerse (JSON corrupto, almacenamiento bloqueado), se muestra el aviso de
+`StorageErrorBanner`. Si un componente lanza una excepción al renderizar, lo captura
+`ErrorBoundary`. Es decir: se informa de lo que **sí** puede fallar, no de lo que no.
+
+**Cuándo reconsiderar esta decisión:**
+
+- Si los datos pasan a venir de una API o de una base de datos remota.
+- Si la persistencia se sustituye por una operación asíncrona.
+- Si se añade una carga inicial pesada (por ejemplo, importar un gran número de recursos).
+
+En ese caso, el estado de carga debe implementarse sobre la operación que realmente sea
+lenta, nunca sobre la lectura de `localStorage`.
+
 ## 17. Microinteracciones
 
 Utilizar transiciones suaves y discretas:

@@ -1,18 +1,14 @@
 import { useState } from 'react'
-import {
-  ArrowLeft,
-  ExternalLink,
-  Pencil,
-  Star,
-  Trash2,
-} from 'lucide-react'
+import { ArrowLeft, ExternalLink, Pencil, Star, Trash2 } from 'lucide-react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import ResourcePreview from '../components/shared/ResourcePreview.tsx'
 import ConfirmDialog from '../components/shared/ConfirmDialog.tsx'
 import { findResourceById } from '../data/resources.ts'
 import { formatSavedDate } from '../utils/formatSavedDate.ts'
 import { useResources } from '../context/ResourcesContext.tsx'
+import { useCollections } from '../context/CollectionsContext.tsx'
 import ResourceFormModal from '../components/resources/ResourceFormModal.tsx'
+import type { Collection } from '../data/collections.ts'
 
 function ResourceNotFound() {
   return (
@@ -55,6 +51,8 @@ export default function ResourceDetailPage() {
   const [isEditOpen, setIsEditOpen] = useState(false)
   const [isDeleteOpen, setIsDeleteOpen] = useState(false)
   const { state, dispatch } = useResources()
+  const { state: collectionsState, dispatch: collectionsDispatch } =
+    useCollections()
   const navigate = useNavigate()
   const { id } = useParams()
   const resource = id ? findResourceById(state.resources, id) : undefined
@@ -69,6 +67,15 @@ export default function ResourceDetailPage() {
 
     setIsDeleteOpen(false)
     navigate('/resources')
+  }
+
+  function handleToggleCollection(collection: Collection, isChecked: boolean) {
+    if (!resource) return
+
+    collectionsDispatch({
+      type: isChecked ? 'collection/addResource' : 'collection/removeResource',
+      payload: { id: collection.id, resourceId: resource.id },
+    })
   }
 
   if (!resource) {
@@ -218,6 +225,63 @@ export default function ResourceDetailPage() {
               </MetaRow>
             </dl>
           </div>
+
+          <section
+            aria-labelledby="colecciones-heading"
+            className="mt-4 rounded-lg border border-border bg-surface p-5"
+          >
+            <h2
+              id="colecciones-heading"
+              className="text-base font-semibold text-text-primary"
+            >
+              Añadir a colección
+            </h2>
+            <p className="mt-1 text-sm text-text-secondary">
+              Marca las colecciones donde quieres guardar este recurso.
+            </p>
+
+            {collectionsState.collections.length === 0 ? (
+              <p className="mt-3 text-sm text-text-secondary">
+                Todavía no tienes colecciones.
+              </p>
+            ) : (
+              <ul className="mt-3 flex flex-col gap-2">
+                {collectionsState.collections.map((collection) => {
+                  const isChecked = collection.resourceIds.includes(resource.id)
+
+                  return (
+                    <li key={collection.id}>
+                      <label
+                        htmlFor={`coleccion-${collection.id}`}
+                        className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-2.5 gap-y-0.5 rounded-md border border-border px-3 py-2.5 transition-colors duration-150 hover:border-primary/40 has-[:checked]:border-primary/60 has-[:checked]:bg-primary/10 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-primary"
+                      >
+                        <input
+                          id={`coleccion-${collection.id}`}
+                          type="checkbox"
+                          checked={isChecked}
+                          onChange={(event) =>
+                            handleToggleCollection(
+                              collection,
+                              event.target.checked,
+                            )
+                          }
+                          className="row-span-2 mt-0.5 h-4 w-4 shrink-0 rounded border-border accent-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                        />
+                        <span className="text-sm font-medium text-text-primary">
+                          {collection.name}
+                        </span>
+                        {collection.description && (
+                          <span className="text-xs leading-relaxed text-text-secondary">
+                            {collection.description}
+                          </span>
+                        )}
+                      </label>
+                    </li>
+                  )
+                })}
+              </ul>
+            )}
+          </section>
         </aside>
       </div>
 

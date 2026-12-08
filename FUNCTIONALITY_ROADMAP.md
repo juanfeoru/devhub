@@ -902,7 +902,7 @@ Orden recomendado por dependencias reales:
 
 #### Tareas
 
-- [ ] **F10-T1 — Definir estado y reducer de colecciones.**  
+- [x] **F10-T1 — Definir estado y reducer de colecciones.**  
       **Objetivo:** Gestionar colecciones con el mismo patrón que recursos.  
       **Por qué:** Las colecciones también necesitan estado global y acciones.  
       **Conceptos:** Reducer, Context, patrón repetible.  
@@ -916,7 +916,7 @@ Orden recomendado por dependencias reales:
     **Cómo comprobarlo:** `pnpm typecheck` pasa.  
     **Criterios de finalización:** Reducer y contexto tipados.
 
-- [ ] **F10-T2 — Persistencia de colecciones en `localStorage`.**  
+- [x] **F10-T2 — Persistencia de colecciones en `localStorage`.**  
       **Objetivo:** Que las colecciones persistan.  
       **Por qué:** Igual que los recursos.  
       **Conceptos:** Reutilización de `resourceStorage` pattern.  
@@ -928,7 +928,7 @@ Orden recomendado por dependencias reales:
   - Modificar: `src/context/CollectionsContext.tsx`.  
     **Criterios de finalización:** Persistencia verificada manualmente.
 
-- [ ] **F10-T3 — Conectar `CollectionsPage` al estado global.**  
+- [x] **F10-T3 — Conectar `CollectionsPage` al estado global.**  
       **Objetivo:** Que la página muestre colecciones reales.  
       **Por qué:** Hoy usa datos estáticos.  
       **Conceptos:** Lectura de contexto.  
@@ -937,7 +937,7 @@ Orden recomendado por dependencias reales:
   - Modificar: `src/pages/CollectionsPage.tsx`.  
     **Criterios de finalización:** Lista dinámica.
 
-- [ ] **F10-T4 — Crear modal para nueva colección.**  
+- [x] **F10-T4 — Crear modal para nueva colección.**  
       **Objetivo:** Permitir crear colecciones.  
       **Por qué:** Sin creación no hay funcionalidad.  
       **Conceptos:** Formulario simple, validación.  
@@ -949,7 +949,7 @@ Orden recomendado por dependencias reales:
   - Crear: `src/components/collections/AddCollectionModal.tsx`.  
     **Criterios de finalización:** Creación funcional.
 
-- [ ] **F10-T5 — Editar colección.**  
+- [x] **F10-T5 — Editar colección.**  
       **Objetivo:** Modificar nombre y descripción.  
       **Por qué:** Las colecciones evolucionan.  
       **Conceptos:** Reutilizar patrón de edición.  
@@ -957,7 +957,7 @@ Orden recomendado por dependencias reales:
       **Archivos implicados:** `src/components/collections/`.  
       **Criterios de finalización:** Edición funcional.
 
-- [ ] **F10-T6 — Eliminar colección.**  
+- [x] **F10-T6 — Eliminar colección.**  
       **Objetivo:** Borrar una colección con confirmación.  
       **Por qué:** Limpieza de la biblioteca.  
       **Conceptos:** Reutilizar `ConfirmDialog`.  
@@ -965,7 +965,7 @@ Orden recomendado por dependencias reales:
       **Archivos implicados:** `src/pages/CollectionsPage.tsx`.  
       **Criterios de finalización:** Eliminación funcional.
 
-- [ ] **F10-T7 — Asignar recurso a colección.**  
+- [x] **F10-T7 — Asignar recurso a colección.**  
       **Objetivo:** Añadir un recurso a una o varias colecciones.  
       **Por qué:** Es el propósito de las colecciones.  
       **Conceptos:** Relación muchos-a-muchos, ids.  
@@ -978,7 +978,7 @@ Orden recomendado por dependencias reales:
   - Modificar: reducer de colecciones.  
     **Criterios de finalización:** Asignación funcional.
 
-- [ ] **F10-T8 — Quitar recurso de colección.**  
+- [x] **F10-T8 — Quitar recurso de colección.**  
       **Objetivo:** Desasignar un recurso.  
       **Por qué:** Complementa la asignación.  
       **Conceptos:** Acción inversa.  
@@ -986,7 +986,7 @@ Orden recomendado por dependencias reales:
       **Archivos implicados:** `src/pages/ResourceDetailPage.tsx`.  
       **Criterios de finalización:** Desasignación funcional.
 
-- [ ] **F10-T9 — Ver recursos de una colección.** _(Recomendada, no prioritaria)_  
+- [x] **F10-T9 — Ver recursos de una colección.** _(Recomendada, no prioritaria)_  
       **Objetivo:** Poder abrir una colección y ver sus recursos.  
       **Por qué:** Hace las colecciones realmente útiles.  
       **Conceptos:** Nueva ruta `/collections/:id`, página de detalle.  
@@ -999,7 +999,7 @@ Orden recomendado por dependencias reales:
   - Modificar: `src/routes/AppRoutes.tsx`.  
     **Criterios de finalización:** Vista de colección funcional.
 
-- [ ] **F10-T10 — Actualizar `resourceCount` dinámicamente.**  
+- [x] **F10-T10 — Actualizar `resourceCount` dinámicamente.**  
       **Objetivo:** Que el contador de recursos de cada colección sea real.  
       **Por qué:** Hoy es un número estático.  
       **Conceptos:** Derivación.  

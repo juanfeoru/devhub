@@ -63,4 +63,3 @@ export default function ResourceListItem({ resource }: ResourceListItemProps) {
     </article>
   )
 }
-

@@ -74,4 +74,3 @@ export default function ResourceCard({ resource }: ResourceCardProps) {
     </article>
   )
 }
-

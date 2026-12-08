@@ -28,14 +28,16 @@ export const categories: Category[] = [
   {
     label: 'React Components',
     to: '/categories/react-components',
-    description: 'Componentes y librerías listos para integrar en tus proyectos.',
+    description:
+      'Componentes y librerías listos para integrar en tus proyectos.',
     icon: Atom,
     resourceCount: 31,
   },
   {
     label: 'Tailwind UI',
     to: '/categories/tailwind-ui',
-    description: 'Bloques y plantillas de interfaz construidos con Tailwind CSS.',
+    description:
+      'Bloques y plantillas de interfaz construidos con Tailwind CSS.',
     icon: Wind,
     resourceCount: 16,
   },
@@ -56,7 +58,8 @@ export const categories: Category[] = [
   {
     label: 'Herramientas',
     to: '/categories/herramientas',
-    description: 'Utilidades y servicios que facilitan el día a día del desarrollo.',
+    description:
+      'Utilidades y servicios que facilitan el día a día del desarrollo.',
     icon: Wrench,
     resourceCount: 12,
   },

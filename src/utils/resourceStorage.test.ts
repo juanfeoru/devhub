@@ -15,7 +15,8 @@ describe('resourceStorage', () => {
     it('debe devolver los recursos de demostración cuando no hay datos guardados', () => {
       const result = loadResources()
 
-      expect(result).toEqual(demoResources)
+      expect(result.resources).toEqual(demoResources)
+      expect(result.storageError).toBe(false)
     })
 
     it('debe devolver los recursos guardados en localStorage', () => {
@@ -23,18 +24,29 @@ describe('resourceStorage', () => {
 
       const result = loadResources()
 
-      expect(result).toEqual(demoResources)
+      expect(result.resources).toEqual(demoResources)
+      expect(result.storageError).toBe(false)
     })
 
-    it('debe devolver los recursos de demostración cuando el JSON está corrupto', () => {
+    it('debe devolver un array vacío cuando lo que hay guardado está vacío', () => {
+      localStorage.setItem('devhub:resources', JSON.stringify([]))
+
+      const result = loadResources()
+
+      expect(result.resources).toEqual([])
+      expect(result.storageError).toBe(false)
+    })
+
+    it('debe devolver los recursos de demostración y avisar cuando el JSON está corrupto', () => {
       localStorage.setItem('devhub:resources', 'esto-no-es-json')
 
       const result = loadResources()
 
-      expect(result).toEqual(demoResources)
+      expect(result.resources).toEqual(demoResources)
+      expect(result.storageError).toBe(true)
     })
 
-    it('debe devolver los recursos de demostración cuando el JSON no contiene un array', () => {
+    it('debe devolver los recursos de demostración y avisar cuando el JSON no contiene un array', () => {
       localStorage.setItem(
         'devhub:resources',
         JSON.stringify({ name: 'Recurso incorrecto' }),
@@ -42,7 +54,19 @@ describe('resourceStorage', () => {
 
       const result = loadResources()
 
-      expect(result).toEqual(demoResources)
+      expect(result.resources).toEqual(demoResources)
+      expect(result.storageError).toBe(true)
+    })
+
+    it('debe devolver los recursos de demostración y avisar cuando localStorage no está disponible', () => {
+      vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+        throw new Error('Storage bloqueado')
+      })
+
+      const result = loadResources()
+
+      expect(result.resources).toEqual(demoResources)
+      expect(result.storageError).toBe(true)
     })
   })
 

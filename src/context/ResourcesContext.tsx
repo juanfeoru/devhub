@@ -4,6 +4,7 @@ import type { ResourcesAction, ResourcesState } from './resourcesReducer'
 type ResourcesContextValue = {
   state: ResourcesState
   dispatch: React.Dispatch<ResourcesAction>
+  storageError: boolean
 }
 
 export const ResourcesContext = createContext<ResourcesContextValue | null>(

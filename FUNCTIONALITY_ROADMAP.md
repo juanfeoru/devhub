@@ -1042,7 +1042,7 @@ Orden recomendado por dependencias reales:
       **Objetivo:** Ya previsto en F4-T8; verificar integración final.  
       **Criterios de finalización:** Funciona con búsqueda y filtros.
 
-- [ ] **F11-T5 — Estado de error de `localStorage`.**  
+- [x] **F11-T5 — Estado de error de `localStorage`.**  
       **Objetivo:** Informar si los datos no pudieron cargarse.  
       **Por qué:** Transparencia con el usuario.  
       **Conceptos:** Estado de error, mensajes no bloqueantes.  
@@ -1052,7 +1052,7 @@ Orden recomendado por dependencias reales:
      **Archivos implicados:** `src/context/ResourcesContext.tsx`, `src/pages/HomePage.tsx` (o layout).  
      **Criterios de finalización:** Error visible sin romper la app.
 
-- [ ] **F11-T6 — Error boundary básico.** _(Recomendada, no prioritaria)_  
+- [x] **F11-T6 — Error boundary básico.** _(Recomendada, no prioritaria)_  
       **Objetivo:** Capturar errores de renderizado inesperados.  
       **Por qué:** Evita pantalla en blanco.  
       **Conceptos:** Error boundaries en React (clase o librería).  

@@ -1,10 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
-import { Outlet } from 'react-router-dom'
+import { Outlet, useLocation } from 'react-router-dom'
 import { Code2, Menu, X } from 'lucide-react'
 import Sidebar from './Sidebar.tsx'
+import StorageErrorBanner from '../shared/StorageErrorBanner.tsx'
+import ErrorBoundary from '../shared/ErrorBoundary.tsx'
+import { useResources } from '../../context/ResourcesContext.tsx'
 
 export default function AppLayout() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const { storageError } = useResources()
+  const location = useLocation()
   const menuButtonRef = useRef<HTMLButtonElement>(null)
   const closeButtonRef = useRef<HTMLButtonElement>(null)
   const wasOpenRef = useRef(false)
@@ -84,7 +89,10 @@ export default function AppLayout() {
         tabIndex={-1}
         className="min-w-0 flex-1 outline-none"
       >
-        <Outlet />
+        {storageError && <StorageErrorBanner />}
+        <ErrorBoundary resetKey={location.pathname}>
+          <Outlet />
+        </ErrorBoundary>
       </main>
 
       {isMenuOpen && (

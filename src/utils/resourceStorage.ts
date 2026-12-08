@@ -2,19 +2,28 @@ import { demoResources, type Resource } from '../data/resources'
 
 const STORAGE_KEY = 'devhub:resources'
 
-export function loadResources(): Resource[] {
+export type LoadResourcesResult = {
+  resources: Resource[]
+  storageError: boolean
+}
+
+export function loadResources(): LoadResourcesResult {
   try {
     const storedResources = localStorage.getItem(STORAGE_KEY)
 
-    if (storedResources === null) return demoResources
+    if (storedResources === null) {
+      return { resources: demoResources, storageError: false }
+    }
 
     const parsedResources: unknown = JSON.parse(storedResources)
 
-    if (!Array.isArray(parsedResources)) return demoResources
+    if (!Array.isArray(parsedResources)) {
+      return { resources: demoResources, storageError: true }
+    }
 
-    return parsedResources as Resource[]
+    return { resources: parsedResources as Resource[], storageError: false }
   } catch {
-    return demoResources
+    return { resources: demoResources, storageError: true }
   }
 }
 

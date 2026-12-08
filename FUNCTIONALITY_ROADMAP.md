@@ -1007,7 +1007,7 @@ Orden recomendado por dependencias reales:
       **Archivos implicados:** `src/data/collections.ts`, `src/pages/CollectionsPage.tsx`.  
       **Criterios de finalización:** Contador correcto.
 
-- [ ] **F10-T11 — Commit de la fase.** _(Recomendada)_  
+- [x] **F10-T11 — Commit de la fase.** _(Recomendada)_  
       **Qué debo hacer:** Proponer `feat: implementar colecciones funcionales`.  
       **Criterios de finalización:** Commit solo con autorización explícita.
 
@@ -1019,19 +1019,19 @@ Orden recomendado por dependencias reales:
 
 #### Tareas
 
-- [ ] **F11-T1 — Estado vacío real en Favoritos.**  
+- [x] **F11-T1 — Estado vacío real en Favoritos.**  
       **Objetivo:** Mostrar `FavoritesEmptyState` cuando no haya favoritos.  
       **Por qué:** Ya existe el componente; falta conectarlo.  
       **Qué debo hacer:** Ya previsto en F3-T4; verificar que funciona.  
       **Criterios de finalización:** Se muestra al vaciar favoritos.
 
-- [ ] **F11-T2 — Estado vacío real en Categoría.**  
+- [x] **F11-T2 — Estado vacío real en Categoría.**  
       **Objetivo:** Mostrar `CategoryEmptyState` cuando la categoría no tenga recursos.  
       **Por qué:** Ya existe el componente.  
       **Qué debo hacer:** Verificar conexión de F3-T5.  
       **Criterios de finalización:** Se muestra correctamente.
 
-- [ ] **F11-T3 — Estado vacío en Colecciones.**  
+- [x] **F11-T3 — Estado vacío en Colecciones.**  
       **Objetivo:** Mostrar un mensaje cuando no haya colecciones.  
       **Por qué:** Evita pantalla vacía.  
       **Qué debo hacer:** Crear/reutilizar componente de estado vacío.  

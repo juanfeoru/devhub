@@ -73,6 +73,8 @@ Vite levantará un servidor local (normalmente en `http://localhost:5173`) con r
 | `format`       | `pnpm format`       | Formatea el código con Prettier                       |
 | `format:check` | `pnpm format:check` | Comprueba el formato sin modificar archivos           |
 | `typecheck`    | `pnpm typecheck`    | Comprueba los tipos de TypeScript                     |
+| `test`         | `pnpm test`         | Ejecuta las pruebas con Vitest                        |
+| `test:watch`   | `pnpm test:watch`   | Ejecuta las pruebas en modo vigilancia                |
 
 ## Estructura del proyecto
 
@@ -82,16 +84,20 @@ devhub/
 ├── src/
 │   ├── components/
 │   │   ├── category/          # Piezas de la pantalla de categoría
+│   │   ├── collections/       # Modal y piezas de las colecciones
 │   │   ├── dashboard/         # Bloques del inicio (estadísticas, categorías, recientes)
 │   │   ├── favorites/         # Estado vacío de favoritos
 │   │   ├── layout/            # Estructura general: sidebar y menú móvil
-│   │   ├── resources/         # Toolbar, filtros y modal de añadir recurso
+│   │   ├── resources/         # Toolbar, filtros y modal de recurso
 │   │   └── shared/            # Componentes reutilizados entre pantallas
+│   ├── context/               # Estado global: providers de recursos y colecciones
 │   ├── data/                  # Datos estáticos de demostración
+│   ├── hooks/                 # Hooks propios (focus trap de los modales)
 │   ├── pages/                 # Un archivo por pantalla/ruta
 │   ├── routes/                # Definición de las rutas de la aplicación
 │   ├── styles/                # Hoja de estilos principal (Tailwind y tokens)
-│   ├── utils/                 # Funciones auxiliares pequeñas
+│   ├── types/                 # Tipos compartidos (valores de formulario)
+│   ├── utils/                 # Búsqueda, filtros, ordenación y almacenamiento
 │   ├── App.tsx                # Componente raíz: configura el enrutador
 │   └── main.tsx               # Punto de entrada de la aplicación
 ├── eslint.config.js           # Configuración de ESLint
@@ -99,7 +105,6 @@ devhub/
 ├── .prettierignore            # Archivos excluidos de Prettier
 ├── index.html                 # Documento HTML principal
 ├── vite.config.ts             # Configuración de Vite y Tailwind
-├── DESIGN_BRIEF.md            # Especificación del diseño visual
 └── tsconfig*.json             # Configuración de TypeScript
 ```
 
@@ -108,74 +113,64 @@ devhub/
 - **`src/routes/`**: declara qué URL corresponde a cada pantalla. Modifica solo este archivo para añadir o cambiar rutas.
 - **`src/pages/`**: el contenido de cada pantalla. Un archivo por ruta, para que sea fácil localizar cada pantalla.
 - **`src/components/`**: organizado por área. `shared/` reúne componentes usados por más de una pantalla; el resto de carpetas contienen componentes de una sola funcionalidad.
-- **`src/data/`**: los datos estáticos de demostración (recursos, categorías y colecciones). Cambiarlos no requiere tocar los componentes.
+- **`src/context/`**: el estado global. `ResourcesProvider` y `CollectionsProvider` cargan los datos desde `localStorage` y los guardan en cada cambio; las pantallas los consumen con los hooks `useResources` y `useCollections`.
+- **`src/data/`**: los datos estáticos de demostración (recursos, categorías y colecciones). Son el punto de partida que se carga en la primera visita.
+- **`src/hooks/`**: hooks propios del proyecto, como `useFocusTrap` (foco dentro de los modales).
 - **`src/styles/`**: punto de entrada de los estilos. Aquí se importa Tailwind y se definen los tokens de diseño (colores, tipografía y superficies).
-- **`src/utils/`**: funciones auxiliares pequeñas y genéricas, como el formateo de fechas.
+- **`src/utils/`**: funciones puras y su persistencia: búsqueda, filtrado, ordenación, validación de formularios y lectura/escritura de `localStorage`.
 
 ## Rutas actuales
 
-| Ruta                | Pantalla           |
-| ------------------- | ------------------ |
-| `/`                 | Inicio             |
-| `/resources`        | Todos los recursos |
-| `/favorites`        | Favoritos          |
-| `/collections`      | Colecciones        |
-| `/categories/:slug` | Categoría          |
-| `/resources/:id`    | Detalle de recurso |
+| Ruta                | Pantalla             |
+| ------------------- | -------------------- |
+| `/`                 | Inicio               |
+| `/resources`        | Todos los recursos   |
+| `/favorites`        | Favoritos            |
+| `/collections`      | Colecciones          |
+| `/collections/:id`  | Detalle de colección |
+| `/categories/:slug` | Categoría            |
+| `/resources/:id`    | Detalle de recurso   |
 
 ## Estado actual del desarrollo
 
-**Fase: diseño de la primera versión.**
+**Fase: funcionalidad completa de la primera versión.**
 
-Todas las pantallas del `DESIGN_BRIEF.md` ya tienen diseño real:
+La aplicación funciona de extremo a extremo y persiste en `localStorage`:
 
-- Inicio con estadísticas, categorías, recursos recientes y buscador visual.
-- Todos los recursos con vista grid/list, buscador, filtros y ordenación visuales.
-- Detalle de recurso, favoritos, colecciones y categoría con sus estados vacíos.
-- Layout con sidebar en escritorio y menú lateral accesible en móvil.
-- Datos estáticos de demostración e previews ilustrativos.
-- Modal visual para añadir recurso (sin guardado).
+- **Recursos**: alta desde modal con validación, edición y eliminación con confirmación.
+- **Favoritos**: marcado y desmarcado desde el detalle, la tarjeta y la lista.
+- **Búsqueda, filtros y ordenación**: lógica real sobre los recursos guardados.
+- **Colecciones**: creación, edición, eliminación y asignación de recursos, con vista de detalle.
+- **Persistencia**: recursos y colecciones se guardan en `localStorage`; si el almacenamiento falla, se muestra un aviso no bloqueante.
+- **Estados**: vacíos (favoritos, categoría, colecciones), "sin resultados" y de error (`StorageErrorBanner` y `ErrorBoundary`).
+- **Accesibilidad**: skip link, focus trap en modales, `aria-pressed`, anuncios `aria-live`, gestión de foco tras eliminar y respeto por `prefers-reduced-motion`.
+- **Pruebas**: pruebas automatizadas con Vitest sobre reducers, almacenamiento, utilidades, validación y el error boundary.
 
 Comprobaciones vigentes:
 
 - `pnpm lint` — sin errores.
 - `pnpm typecheck` — sin errores.
+- `pnpm test` — todas las pruebas pasan.
 - `pnpm format:check` — formato correcto.
 - `pnpm build` — compilación de producción correcta.
+
+En la primera visita se cargan los datos de demostración; a partir de ahí, los cambios del usuario son los que se muestran y se guardan.
 
 ## Alcance de la primera versión
 
 Incluido:
 
-- Diseño de todas las pantallas del `DESIGN_BRIEF.md`.
 - Componentes visuales y navegación entre rutas.
 - Diseño responsive y accesibilidad.
-- Datos estáticos de demostración.
-- Previews ilustrativos y estados visuales.
+- CRUD de recursos con validación de formularios.
+- Favoritos, búsqueda, filtros y ordenación funcionales.
+- Colecciones con asignación y retirada de recursos.
+- Persistencia en `localStorage` con manejo de errores.
+- Estados vacíos, de error y "sin resultados".
+- Pruebas automatizadas con Vitest.
 
 Fuera del alcance:
 
 - Login, registro y perfil de usuario.
-- Backend, base de datos, persistencia y APIs.
-- Búsqueda, filtros y ordenación reales.
-- Favoritos funcionales.
-- CRUD de recursos.
-- Gestión funcional de colecciones.
-
-## Pendientes
-
-### Último tramo de diseño
-
-- Estados de loading, error y "sin resultados" (§16 del `DESIGN_BRIEF.md`).
-
-### Funcionalidades por implementar
-
-Hoy son únicamente **representación visual**: existen los controles y las pantallas, pero no la lógica detrás.
-
-- Búsqueda, filtros y ordenación reales.
-- Guardado de recursos desde el modal (el botón está deshabilitado a propósito).
-- Favoritos funcionales.
-- CRUD de recursos.
-- Gestión funcional de colecciones.
-
-> Los datos mostrados actualmente son estáticos (`src/data/`) y no se modifican en tiempo de ejecución.
+- Backend, base de datos, APIs externas y sincronización entre dispositivos.
+- Estado de carga (no aplica: `localStorage` es síncrono y no hay nada que esperar).

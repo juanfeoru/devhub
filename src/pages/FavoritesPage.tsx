@@ -1,10 +1,6 @@
 import FavoritesEmptyState from '../components/favorites/FavoritesEmptyState.tsx'
 import ResourceCard from '../components/shared/ResourceCard.tsx'
-import { demoResources } from '../data/resources.ts'
-
-const favoriteResources = demoResources.filter(
-  (resource) => resource.isFavorite,
-)
+import { useResources } from '../context/ResourcesContext.tsx'
 
 function getFavoritesLabel(count: number) {
   return count === 1
@@ -13,6 +9,11 @@ function getFavoritesLabel(count: number) {
 }
 
 export default function FavoritesPage() {
+  const { state } = useResources()
+  const resources = state.resources
+
+  const favoriteResources = resources.filter((resource) => resource.isFavorite)
+
   return (
     <div className="mx-auto w-full max-w-6xl px-6 py-8 lg:px-10 lg:py-10">
       <header className="max-w-2xl">
@@ -28,7 +29,11 @@ export default function FavoritesPage() {
         <FavoritesEmptyState />
       ) : (
         <>
-          <p className="mt-6 font-mono text-xs text-text-secondary">
+          <p
+            aria-live="polite"
+            aria-atomic="true"
+            className="mt-6 font-mono text-xs text-text-secondary"
+          >
             {favoriteResources.length}{' '}
             {getFavoritesLabel(favoriteResources.length)}
           </p>

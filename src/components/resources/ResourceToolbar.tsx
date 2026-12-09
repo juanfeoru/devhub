@@ -7,6 +7,15 @@ export type ViewMode = 'grid' | 'list'
 type ResourceToolbarProps = {
   view: ViewMode
   onViewChange: (view: ViewMode) => void
+  value: string
+  onChange: (value: string) => void
+  sortValue: string
+  onSortChange: (value: string) => void
+}
+
+type SortSelectProps = {
+  sortValue: string
+  onSortChange: (value: string) => void
 }
 
 const sortOptions = [
@@ -16,7 +25,7 @@ const sortOptions = [
   { value: 'nombre-desc', label: 'Nombre (Z-A)' },
 ]
 
-function SortSelect() {
+function SortSelect({ sortValue, onSortChange }: SortSelectProps) {
   const id = useId()
 
   return (
@@ -26,7 +35,8 @@ function SortSelect() {
       </label>
       <select
         id={id}
-        defaultValue="recentes"
+        value={sortValue}
+        onChange={(e) => onSortChange(e.target.value)}
         className="w-full appearance-none rounded-md border border-border bg-surface py-2.5 pl-3 pr-9 text-sm text-text-primary transition-colors duration-150 cursor-pointer hover:border-primary/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
         {sortOptions.map((option) => (
@@ -90,6 +100,10 @@ function ViewToggle({
 export default function ResourceToolbar({
   view,
   onViewChange,
+  value,
+  onChange,
+  sortValue,
+  onSortChange,
 }: ResourceToolbarProps) {
   return (
     <div className="mt-8 flex flex-col gap-3 lg:flex-row lg:items-center">
@@ -97,9 +111,11 @@ export default function ResourceToolbar({
         label="Buscar recursos"
         placeholder="Busca recursos, herramientas, componentes..."
         className="lg:flex-1"
+        value={value}
+        onChange={onChange}
       />
       <div className="flex items-center gap-3">
-        <SortSelect />
+        <SortSelect sortValue={sortValue} onSortChange={onSortChange} />
         <ViewToggle view={view} onViewChange={onViewChange} />
       </div>
     </div>

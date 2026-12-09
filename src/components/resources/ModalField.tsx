@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { TriangleAlert } from 'lucide-react'
 
 type ModalFieldProps = {
   id: string
@@ -6,6 +7,7 @@ type ModalFieldProps = {
   hint?: string
   optional?: boolean
   children: ReactNode
+  error?: string
 }
 
 export default function ModalField({
@@ -14,6 +16,7 @@ export default function ModalField({
   hint,
   optional = false,
   children,
+  error,
 }: ModalFieldProps) {
   return (
     <div>
@@ -30,6 +33,19 @@ export default function ModalField({
       {hint && (
         <p id={`${id}-hint`} className="mt-1.5 text-xs text-text-secondary">
           {hint}
+        </p>
+      )}
+      {error && (
+        <p
+          id={`${id}-error`}
+          className="mt-1.5 flex items-start gap-1.5 text-xs text-error"
+        >
+          <TriangleAlert
+            size={14}
+            aria-hidden="true"
+            className="mt-px shrink-0"
+          />
+          <span>{error}</span>
         </p>
       )}
     </div>

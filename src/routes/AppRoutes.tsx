@@ -6,6 +6,7 @@ import HomePage from '../pages/HomePage.tsx'
 import CategoryPage from '../pages/CategoryPage.tsx'
 import ResourceDetailPage from '../pages/ResourceDetailPage.tsx'
 import ResourcesPage from '../pages/ResourcesPage.tsx'
+import CollectionDetailPage from '../pages/CollectionDetailPage.tsx'
 
 export default function AppRoutes() {
   return (
@@ -15,6 +16,7 @@ export default function AppRoutes() {
         <Route path="/resources" element={<ResourcesPage />} />
         <Route path="/favorites" element={<FavoritesPage />} />
         <Route path="/collections" element={<CollectionsPage />} />
+        <Route path="/collections/:id" element={<CollectionDetailPage />} />
         <Route path="/categories/:slug" element={<CategoryPage />} />
         <Route path="/resources/:id" element={<ResourceDetailPage />} />
       </Route>

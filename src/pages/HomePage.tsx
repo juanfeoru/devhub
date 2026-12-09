@@ -3,7 +3,7 @@ import { Plus } from 'lucide-react'
 import CategoryGrid from '../components/dashboard/CategoryGrid.tsx'
 import RecentResources from '../components/dashboard/RecentResources.tsx'
 import StatsGrid from '../components/dashboard/StatsGrid.tsx'
-import AddResourceModal from '../components/resources/AddResourceModal.tsx'
+import ResourceFormModal from '../components/resources/ResourceFormModal.tsx'
 import SearchField from '../components/shared/SearchField.tsx'
 
 export default function HomePage() {
@@ -39,10 +39,12 @@ export default function HomePage() {
       <CategoryGrid />
       <RecentResources />
 
-      <AddResourceModal
-        isOpen={isAddResourceOpen}
-        onClose={() => setIsAddResourceOpen(false)}
-      />
+      {isAddResourceOpen && (
+        <ResourceFormModal
+          mode="add"
+          onClose={() => setIsAddResourceOpen(false)}
+        />
+      )}
     </div>
   )
 }

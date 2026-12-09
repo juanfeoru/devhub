@@ -1,41 +1,30 @@
-import { ArrowLeft } from 'lucide-react'
-import { Link, useParams } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
 import CategoryEmptyState from '../components/category/CategoryEmptyState.tsx'
 import ResourceCard from '../components/shared/ResourceCard.tsx'
+import NotFoundState from '../components/shared/NotFoundState.tsx'
 import { categories } from '../data/categories.ts'
 import { findResourcesByCategory } from '../data/resources.ts'
-
-function CategoryNotFound() {
-  return (
-    <div className="mx-auto w-full max-w-6xl px-6 py-8 lg:px-10 lg:py-10">
-      <h1 className="text-2xl font-semibold text-text-primary md:text-3xl">
-        Categoría no encontrada
-      </h1>
-      <p className="mt-3 text-text-secondary">
-        La categoría que buscas no existe o fue eliminada.
-      </p>
-      <Link
-        to="/"
-        className="mt-6 inline-flex items-center gap-2 rounded-md border border-border px-4 py-2.5 text-sm font-medium text-text-primary transition-colors duration-150 hover:border-primary/40 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-      >
-        <ArrowLeft size={16} aria-hidden="true" />
-        Volver al inicio
-      </Link>
-    </div>
-  )
-}
+import { useResources } from '../context/ResourcesContext.tsx'
 
 export default function CategoryPage() {
+  const { state } = useResources()
   const { slug } = useParams()
   const category = slug
     ? categories.find((item) => item.to === `/categories/${slug}`)
     : undefined
 
   if (!category) {
-    return <CategoryNotFound />
+    return (
+      <NotFoundState
+        title="Categoría no encontrada"
+        description="La categoría que buscas no existe o fue eliminada."
+        to="/"
+        linkLabel="Volver al inicio"
+      />
+    )
   }
 
-  const resources = findResourcesByCategory(category.to)
+  const resources = findResourcesByCategory(state.resources, category.to)
   const Icon = category.icon
 
   return (
@@ -60,7 +49,7 @@ export default function CategoryPage() {
       ) : (
         <>
           <p className="mt-6 font-mono text-xs text-text-secondary">
-            Mostrando {resources.length} de {category.resourceCount} recursos
+            Mostrando {resources.length} recursos
           </p>
           <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
             {resources.map((resource) => (

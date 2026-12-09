@@ -51,7 +51,8 @@ export const demoResources: Resource[] = [
     url: 'https://tailwindcss.com/plus/ui-blocks',
     savedAt: '2026-03-08',
     isFavorite: false,
-    notes: 'Usar la sección de precios como referencia para el próximo proyecto.',
+    notes:
+      'Usar la sección de precios como referencia para el próximo proyecto.',
   },
   {
     id: 'paleta-sunset',
@@ -75,7 +76,8 @@ export const demoResources: Resource[] = [
     url: 'https://lucide.dev',
     savedAt: '2026-03-02',
     isFavorite: true,
-    notes: 'Buscar los iconos por nombre antes de instalar nada: ya está en el proyecto.',
+    notes:
+      'Buscar los iconos por nombre antes de instalar nada: ya está en el proyecto.',
   },
   {
     id: 'vite',
@@ -91,16 +93,25 @@ export const demoResources: Resource[] = [
   },
 ]
 
-export function findResourceById(id: string): Resource | undefined {
-  return demoResources.find((resource) => resource.id === id)
+export function findResourceById(
+  resources: Resource[],
+  id: string,
+): Resource | undefined {
+  return resources.find((resource) => resource.id === id)
 }
 
-export function findResourcesByCategory(categoryTo: string): Resource[] {
-  return demoResources.filter((resource) => resource.categoryTo === categoryTo)
+export function findResourcesByCategory(
+  resources: Resource[],
+  categoryTo: string,
+): Resource[] {
+  return resources.filter((resource) => resource.categoryTo === categoryTo)
 }
 
-export function findResourcesByIds(ids: string[]): Resource[] {
+export function findResourcesByIds(
+  resources: Resource[],
+  ids: string[],
+): Resource[] {
   return ids
-    .map((id) => demoResources.find((resource) => resource.id === id))
+    .map((id) => resources.find((resource) => resource.id === id))
     .filter((resource): resource is Resource => resource !== undefined)
 }

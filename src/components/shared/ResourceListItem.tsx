@@ -1,8 +1,8 @@
-import { Star } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import type { Resource } from '../../data/resources.ts'
 import { formatSavedDate } from '../../utils/formatSavedDate.ts'
 import ResourcePreview from './ResourcePreview.tsx'
+import FavoriteButton from './FavoriteButton.tsx'
 
 type ResourceListItemProps = {
   resource: Resource
@@ -10,7 +10,7 @@ type ResourceListItemProps = {
 
 export default function ResourceListItem({ resource }: ResourceListItemProps) {
   return (
-    <article className="group rounded-lg border border-border bg-surface transition-colors duration-150 hover:border-primary/40">
+    <article className="group relative rounded-lg border border-border bg-surface transition-colors duration-150 hover:border-primary/40">
       <Link
         to={`/resources/${resource.id}`}
         className="flex items-center gap-4 p-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
@@ -21,18 +21,10 @@ export default function ResourceListItem({ resource }: ResourceListItemProps) {
           className="w-36 rounded-md border border-border p-2"
         />
 
-        <div className="min-w-0 flex-1">
-          <div className="flex items-center justify-between gap-3">
-            <span className="truncate font-mono text-[11px] uppercase tracking-wider text-primary">
-              {resource.categoryLabel}
-            </span>
-            {resource.isFavorite && (
-              <span className="shrink-0">
-                <Star size={14} className="fill-current text-primary" />
-                <span className="sr-only">Marcado como favorito</span>
-              </span>
-            )}
-          </div>
+        <div className="min-w-0 flex-1 pr-10">
+          <span className="block truncate font-mono text-[11px] uppercase tracking-wider text-primary">
+            {resource.categoryLabel}
+          </span>
 
           <h3 className="mt-1.5 truncate text-sm font-medium text-text-primary transition-colors duration-150 group-hover:text-primary">
             {resource.name}
@@ -47,6 +39,8 @@ export default function ResourceListItem({ resource }: ResourceListItemProps) {
           </p>
         </div>
       </Link>
+
+      <FavoriteButton resource={resource} className="absolute right-4 top-4" />
     </article>
   )
 }

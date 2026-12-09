@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { ChevronDown, X } from 'lucide-react'
 import { categories } from '../../data/categories.ts'
 import ModalField from './ModalField.tsx'
@@ -8,6 +8,7 @@ import type { ResourceFormErrors } from '../../utils/validateResourceForm.ts'
 import { validateResourceForm } from '../../utils/validateResourceForm.ts'
 import { useResources } from '../../context/ResourcesContext.tsx'
 import { createResourceFromForm } from '../../utils/createResource.ts'
+import { useFocusTrap } from '../../hooks/useFocusTrap.ts'
 
 type ResourceFormModalProps =
   | { mode: 'add'; onClose: () => void }
@@ -26,9 +27,6 @@ const previewOptions = [
 
 const controlClassName =
   'w-full rounded-md border border-border bg-background px-3 py-2 text-sm text-text-primary transition-colors duration-150 placeholder:text-text-secondary hover:border-primary/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary'
-
-const focusableSelector =
-  'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href]'
 
 function createEmptyValues(): ResourceFormValues {
   return {
@@ -121,49 +119,11 @@ export default function ResourceFormModal(props: ResourceFormModalProps) {
     onClose()
   }
 
-  useEffect(() => {
-    const previouslyFocused = document.activeElement as HTMLElement | null
-    const previousOverflow = document.body.style.overflow
-
-    closeButtonRef.current?.focus()
-    document.body.style.overflow = 'hidden'
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        onClose()
-        return
-      }
-
-      if (event.key !== 'Tab') return
-
-      const dialog = dialogRef.current
-      if (!dialog) return
-
-      const focusableElements = Array.from(
-        dialog.querySelectorAll<HTMLElement>(focusableSelector),
-      )
-
-      const first = focusableElements[0]
-      const last = focusableElements[focusableElements.length - 1]
-      if (!first || !last) return
-
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault()
-        last.focus()
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault()
-        first.focus()
-      }
-    }
-
-    document.addEventListener('keydown', handleKeyDown)
-
-    return () => {
-      document.removeEventListener('keydown', handleKeyDown)
-      document.body.style.overflow = previousOverflow
-      previouslyFocused?.focus()
-    }
-  }, [onClose])
+  useFocusTrap({
+    dialogRef,
+    initialFocusRef: closeButtonRef,
+    onEscape: onClose,
+  })
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto">

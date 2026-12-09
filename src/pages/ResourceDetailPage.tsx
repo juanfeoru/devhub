@@ -3,32 +3,13 @@ import { ArrowLeft, ExternalLink, Pencil, Star, Trash2 } from 'lucide-react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import ResourcePreview from '../components/shared/ResourcePreview.tsx'
 import ConfirmDialog from '../components/shared/ConfirmDialog.tsx'
+import NotFoundState from '../components/shared/NotFoundState.tsx'
 import { findResourceById } from '../data/resources.ts'
 import { formatSavedDate } from '../utils/formatSavedDate.ts'
 import { useResources } from '../context/ResourcesContext.tsx'
 import { useCollections } from '../context/CollectionsContext.tsx'
 import ResourceFormModal from '../components/resources/ResourceFormModal.tsx'
 import type { Collection } from '../data/collections.ts'
-
-function ResourceNotFound() {
-  return (
-    <div className="mx-auto w-full max-w-6xl px-6 py-8 lg:px-10 lg:py-10">
-      <h1 className="text-2xl font-semibold text-text-primary md:text-3xl">
-        Recurso no encontrado
-      </h1>
-      <p className="mt-3 text-text-secondary">
-        El recurso que buscas no existe o fue eliminado.
-      </p>
-      <Link
-        to="/resources"
-        className="mt-6 inline-flex items-center gap-2 rounded-md border border-border px-4 py-2.5 text-sm font-medium text-text-primary transition-colors duration-150 hover:border-primary/40 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-      >
-        <ArrowLeft size={16} aria-hidden="true" />
-        Volver a todos los recursos
-      </Link>
-    </div>
-  )
-}
 
 function MetaRow({
   label,
@@ -79,7 +60,14 @@ export default function ResourceDetailPage() {
   }
 
   if (!resource) {
-    return <ResourceNotFound />
+    return (
+      <NotFoundState
+        title="Recurso no encontrado"
+        description="El recurso que buscas no existe o fue eliminado."
+        to="/resources"
+        linkLabel="Volver a todos los recursos"
+      />
+    )
   }
 
   return (

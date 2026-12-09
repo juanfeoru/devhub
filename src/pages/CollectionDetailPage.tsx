@@ -1,29 +1,10 @@
 import { ArrowLeft } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
 import ResourceCard from '../components/shared/ResourceCard.tsx'
+import NotFoundState from '../components/shared/NotFoundState.tsx'
 import { findResourcesByIds } from '../data/resources.ts'
 import { useResources } from '../context/ResourcesContext.tsx'
 import { useCollections } from '../context/CollectionsContext.tsx'
-
-function CollectionNotFound() {
-  return (
-    <div className="mx-auto w-full max-w-6xl px-6 py-8 lg:px-10 lg:py-10">
-      <h1 className="text-2xl font-semibold text-text-primary md:text-3xl">
-        Colección no encontrada
-      </h1>
-      <p className="mt-3 text-text-secondary">
-        La colección que buscas no existe o fue eliminada.
-      </p>
-      <Link
-        to="/collections"
-        className="mt-6 inline-flex items-center gap-2 rounded-md border border-border px-4 py-2.5 text-sm font-medium text-text-primary transition-colors duration-150 hover:border-primary/40 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-      >
-        <ArrowLeft size={16} aria-hidden="true" />
-        Volver a todas las colecciones
-      </Link>
-    </div>
-  )
-}
 
 export default function CollectionDetailPage() {
   const { id } = useParams()
@@ -35,7 +16,14 @@ export default function CollectionDetailPage() {
     : undefined
 
   if (!collection) {
-    return <CollectionNotFound />
+    return (
+      <NotFoundState
+        title="Colección no encontrada"
+        description="La colección que buscas no existe o fue eliminada."
+        to="/collections"
+        linkLabel="Volver a todas las colecciones"
+      />
+    )
   }
 
   const collectionResources = findResourcesByIds(

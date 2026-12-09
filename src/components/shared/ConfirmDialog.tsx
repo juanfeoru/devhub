@@ -1,5 +1,6 @@
-import { useEffect, useRef } from 'react'
+import { useRef } from 'react'
 import { TriangleAlert } from 'lucide-react'
+import { useFocusTrap } from '../../hooks/useFocusTrap.ts'
 
 type ConfirmDialogProps = {
   isOpen: boolean
@@ -9,9 +10,6 @@ type ConfirmDialogProps = {
   onConfirm: () => void
   onCancel: () => void
 }
-
-const focusableSelector =
-  'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href]'
 
 export default function ConfirmDialog({
   isOpen,
@@ -24,51 +22,12 @@ export default function ConfirmDialog({
   const dialogRef = useRef<HTMLDivElement>(null)
   const cancelButtonRef = useRef<HTMLButtonElement>(null)
 
-  useEffect(() => {
-    if (!isOpen) return
-
-    const previouslyFocused = document.activeElement as HTMLElement | null
-    const previousOverflow = document.body.style.overflow
-
-    cancelButtonRef.current?.focus()
-    document.body.style.overflow = 'hidden'
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        onCancel()
-        return
-      }
-
-      if (event.key !== 'Tab') return
-
-      const dialog = dialogRef.current
-      if (!dialog) return
-
-      const focusableElements = Array.from(
-        dialog.querySelectorAll<HTMLElement>(focusableSelector),
-      )
-
-      const first = focusableElements[0]
-      const last = focusableElements[focusableElements.length - 1]
-      if (!first || !last) return
-
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault()
-        last.focus()
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault()
-        first.focus()
-      }
-    }
-
-    document.addEventListener('keydown', handleKeyDown)
-
-    return () => {
-      document.removeEventListener('keydown', handleKeyDown)
-      document.body.style.overflow = previousOverflow
-      previouslyFocused?.focus()
-    }
-  }, [isOpen, onCancel])
+  useFocusTrap({
+    dialogRef,
+    initialFocusRef: cancelButtonRef,
+    onEscape: onCancel,
+    active: isOpen,
+  })
 
   if (!isOpen) return null
 

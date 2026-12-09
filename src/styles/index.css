@@ -2,7 +2,7 @@
 @import '@fontsource-variable/inter';
 @import '@fontsource-variable/jetbrains-mono';
 
-/* Tokens de DevHub — valores extraídos de DESIGN_BRIEF.md §3 y §4. */
+/* Tokens de DevHub — paleta dark developer definida en la especificación del diseño. */
 @theme {
   /* Colores semánticos */
   --color-background: #0d0f14;

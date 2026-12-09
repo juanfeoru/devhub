@@ -1085,21 +1085,21 @@ Orden recomendado por dependencias reales:
       **Qué debo hacer:** Revisar todos los modales y aplicar el mismo patrón.  
       **Criterios de finalización:** Navegación por teclado completa.
 
-- [ ] **F12-T2 — `aria-pressed` en filtros y favoritos.**  
+- [x] **F12-T2 — `aria-pressed` en filtros y favoritos.**  
       **Objetivo:** Que los toggles anuncien su estado.  
       **Por qué:** Los lectores de pantalla necesitan saber si está activo.  
       **Conceptos:** ARIA states.  
       **Qué debo hacer:** Verificar `FilterChips` y botones de favorito.  
       **Criterios de finalización:** Atributos presentes.
 
-- [ ] **F12-T3 — Anuncios de cambios con `aria-live`.**  
+- [x] **F12-T3 — Anuncios de cambios con `aria-live`.**  
       **Objetivo:** Que los cambios de resultados y favoritos se anuncien.  
       **Por qué:** Los usuarios de lector de pantalla no ven la actualización visual.  
       **Conceptos:** Regiones live.  
       **Qué debo hacer:** Añadir una región `aria-live="polite"` para el contador de resultados.  
       **Criterios de finalización:** Anuncio funcional.
 
-- [ ] **F12-T4 — Gestión de foco tras eliminar.**  
+- [x] **F12-T4 — Gestión de foco tras eliminar.**  
       **Objetivo:** Que tras eliminar un recurso el foco vaya a un elemento sensato.  
       **Por qué:** Evita perderse en la página.  
       **Conceptos:** `useRef`, `focus()`.  

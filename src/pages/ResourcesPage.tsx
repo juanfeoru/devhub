@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import FilterChips from '../components/resources/FilterChips.tsx'
 import ResourceToolbar, {
   type ViewMode,
@@ -18,6 +18,11 @@ export default function ResourcesPage() {
   const [selectedCategory, setSelectedCategory] = useState('todas')
   const [selectedTag, setSelectedTag] = useState('todas')
   const [sortSelect, setSortSelect] = useState('recentes')
+  const headingRef = useRef<HTMLHeadingElement>(null)
+
+  useEffect(() => {
+    headingRef.current?.focus()
+  }, [])
 
   const { state } = useResources()
   const resources = state.resources
@@ -64,7 +69,11 @@ export default function ResourcesPage() {
   return (
     <div className="mx-auto w-full max-w-6xl px-6 py-8 lg:px-10 lg:py-10">
       <header className="max-w-2xl">
-        <h1 className="text-2xl font-semibold text-text-primary md:text-3xl">
+        <h1
+          ref={headingRef}
+          tabIndex={-1}
+          className="text-2xl font-semibold text-text-primary outline-none md:text-3xl"
+        >
           Todos los recursos
         </h1>
         <p className="mt-3 text-text-secondary">
@@ -94,7 +103,11 @@ export default function ResourcesPage() {
         onSelect={setSelectedTag}
       />
 
-      <p className="mt-6 font-mono text-xs text-text-secondary">
+      <p
+        aria-live="polite"
+        aria-atomic="true"
+        className="mt-6 font-mono text-xs text-text-secondary"
+      >
         Mostrando {filteredResources.length} de {resources.length} recursos
       </p>
 

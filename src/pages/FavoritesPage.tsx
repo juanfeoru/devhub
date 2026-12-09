@@ -29,7 +29,11 @@ export default function FavoritesPage() {
         <FavoritesEmptyState />
       ) : (
         <>
-          <p className="mt-6 font-mono text-xs text-text-secondary">
+          <p
+            aria-live="polite"
+            aria-atomic="true"
+            className="mt-6 font-mono text-xs text-text-secondary"
+          >
             {favoriteResources.length}{' '}
             {getFavoritesLabel(favoriteResources.length)}
           </p>

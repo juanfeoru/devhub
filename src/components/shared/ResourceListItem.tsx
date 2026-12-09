@@ -46,6 +46,7 @@ export default function ResourceListItem({ resource }: ResourceListItemProps) {
       <button
         type="button"
         aria-label="Marcar como favorito"
+        aria-pressed={resource.isFavorite}
         onClick={() =>
           dispatch({
             type: 'resource/toggleFavorite',

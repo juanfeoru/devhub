@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Folders, Pencil, Plus, Trash2 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import CollectionFormModal from '../components/collections/CollectionFormModal.tsx'
@@ -38,6 +38,7 @@ export default function CollectionsPage() {
   const [form, setForm] = useState<CollectionFormState | null>(null)
   const [collectionToDelete, setCollectionToDelete] =
     useState<Collection | null>(null)
+  const headingRef = useRef<HTMLHeadingElement>(null)
 
   const { state: resourcesState } = useResources()
   const { state: collectionsState, dispatch: collectionsDispatch } =
@@ -52,13 +53,18 @@ export default function CollectionsPage() {
     })
 
     setCollectionToDelete(null)
+    headingRef.current?.focus()
   }
 
   return (
     <div className="mx-auto w-full max-w-6xl px-6 py-8 lg:px-10 lg:py-10">
       <header className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
         <div className="max-w-xl">
-          <h1 className="text-2xl font-semibold text-text-primary md:text-3xl">
+          <h1
+            ref={headingRef}
+            tabIndex={-1}
+            className="text-2xl font-semibold text-text-primary outline-none md:text-3xl"
+          >
             Colecciones
           </h1>
           <p className="mt-3 text-text-secondary">

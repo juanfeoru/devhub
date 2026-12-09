@@ -1125,7 +1125,7 @@ Orden recomendado por dependencias reales:
 
 #### Tareas
 
-- [ ] **F13-T1 — Pruebas de utilidades de búsqueda, filtrado y ordenación.**  
+- [x] **F13-T1 — Pruebas de utilidades de búsqueda, filtrado y ordenación.**  
       **Objetivo:** Asegurar que las funciones puras funcionan.  
       **Por qué:** Son fáciles de probar y críticas.  
       **Conceptos:** Pruebas unitarias con Vitest.  
